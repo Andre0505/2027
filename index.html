@@ -666,12 +666,22 @@
 const CLOUD_TOKEN_KEY = "plandy_cloud_token";
 
 function getCloudConfig() {
+  const params = new URLSearchParams(window.location.search);
+  const urlParam = params.get("cloud_url");
+  const tokenParam = params.get("cloud_token");
+
+  if (urlParam && tokenParam) {
+    localStorage.setItem(CLOUD_URL_KEY, urlParam);
+    localStorage.setItem(CLOUD_TOKEN_KEY, tokenParam);
+    // Убираем ключ из адресной строки после сохранения, чтобы не светился
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+
   return {
     url: localStorage.getItem(CLOUD_URL_KEY) || "",
     token: localStorage.getItem(CLOUD_TOKEN_KEY) || ""
   };
 }
-
 async function pullFromCloud() {
   const { url, token } = getCloudConfig();
   if (!url || !token) return;
