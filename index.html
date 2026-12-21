@@ -662,10 +662,54 @@
         return defaultState();
       }
     }
+    const CLOUD_URL_KEY = "plandy_cloud_url";
+const CLOUD_TOKEN_KEY = "plandy_cloud_token";
+
+function getCloudConfig() {
+  return {
+    url: localStorage.getItem(CLOUD_URL_KEY) || "",
+    token: localStorage.getItem(CLOUD_TOKEN_KEY) || ""
+  };
+}
+
+async function pullFromCloud() {
+  const { url, token } = getCloudConfig();
+  if (!url || !token) return;
+  try {
+    const res = await fetch(`${url}?token=${encodeURIComponent(token)}`);
+    const json = await res.json();
+    if (json.ok && json.data && Object.keys(json.data).length > 0) {
+      state = json.data;
+      localStorage.setItem("plandy_2027_state_v2", JSON.stringify(state));
+      if (typeof renderApp === "function") renderApp();
+    }
+  } catch (err) {
+    console.warn("Ошибка загрузки из облака:", err);
+  }
+}
+
+let syncTimer = null;
+function pushToCloud() {
+  const { url, token } = getCloudConfig();
+  if (!url || !token) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(async () => {
+    try {
+      await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ token, data: state })
+      });
+    } catch (err) {
+      console.warn("Ошибка отправки в облако:", err);
+    }
+  }, 1000);
+}
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
+    pushToCloud();
     }
 
     /* Timer states (not persisted while ticking) */
@@ -2342,6 +2386,7 @@
       setInterval(updateClockAndCountdown, 30000);
       initSnow();
       renderApp();
+      pullFromCloud();
     });
   </script>
 </body>
