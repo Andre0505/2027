@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plandy 2027 — Умный планер</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Manrope for clean Russian UI & modern numeric font presets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Manrope:wght@400;500;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Manrope', 'system-ui', 'sans-serif'],
+            led: ['Space Grotesk', 'Manrope', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          borderRadius: {
+            bento: '22px',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       THEME VARIABLES (5 Dark Glass Palettes)
+       ============================================================ */
+    :root, [data-theme="lavender"] {
+      --bg-base: #0d0a1a;
+      --bg-blob-1: rgba(139, 92, 246, 0.34);
+      --bg-blob-2: rgba(236, 72, 153, 0.22);
+      --bg-blob-3: rgba(56, 189, 248, 0.16);
+      --surface: rgba(28, 22, 52, 0.56);
+      --surface-strong: rgba(36, 28, 66, 0.78);
+      --surface-hover: rgba(45, 35, 80, 0.68);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --accent: #a78bfa;
+      --accent-2: #f472b6;
+      --accent-3: #38bdf8;
+      --accent-glow: rgba(167, 139, 250, 0.42);
+      --hero-grad: linear-gradient(135deg, rgba(124, 58, 237, 0.62) 0%, rgba(79, 70, 229, 0.42) 55%, rgba(28, 22, 52, 0.65) 100%);
+      --week-grad: linear-gradient(90deg, #f43f5e 0%, #ec4899 45%, #a855f7 100%);
+      --streak-grad: linear-gradient(135deg, rgba(59, 130, 246, 0.45) 0%, rgba(99, 102, 241, 0.35) 100%);
+      --text-main: #f8fafc;
+      --text-muted: rgba(226, 232, 240, 0.68);
+      --text-dim: rgba(203, 213, 225, 0.48);
+    }
+
+    [data-theme="obsidian"] {
+      --bg-base: #09090b;
+      --bg-blob-1: rgba(113, 113, 122, 0.24);
+      --bg-blob-2: rgba(244, 244, 245, 0.08);
+      --bg-blob-3: rgba(82, 82, 91, 0.22);
+      --surface: rgba(24, 24, 27, 0.68);
+      --surface-strong: rgba(32, 32, 36, 0.86);
+      --surface-hover: rgba(42, 42, 48, 0.78);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --accent: #e4e4e7;
+      --accent-2: #a1a1aa;
+      --accent-3: #38bdf8;
+      --accent-glow: rgba(228, 228, 231, 0.25);
+      --hero-grad: linear-gradient(135deg, rgba(63, 63, 70, 0.65) 0%, rgba(24, 24, 27, 0.82) 100%);
+      --week-grad: linear-gradient(90deg, #a1a1aa 0%, #e4e4e7 100%);
+      --streak-grad: linear-gradient(135deg, rgba(63, 63, 70, 0.55) 0%, rgba(39, 39, 42, 0.75) 100%);
+      --text-main: #fafafa;
+      --text-muted: rgba(228, 228, 231, 0.68);
+      --text-dim: rgba(161, 161, 170, 0.55);
+    }
+
+    [data-theme="emerald"] {
+      --bg-base: #04120e;
+      --bg-blob-1: rgba(16, 185, 129, 0.28);
+      --bg-blob-2: rgba(20, 184, 166, 0.2);
+      --bg-blob-3: rgba(132, 204, 22, 0.14);
+      --surface: rgba(10, 32, 26, 0.62);
+      --surface-strong: rgba(14, 42, 34, 0.84);
+      --surface-hover: rgba(20, 56, 45, 0.74);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(52, 211, 153, 0.35);
+      --accent: #34d399;
+      --accent-2: #2dd4bf;
+      --accent-3: #a3e635;
+      --accent-glow: rgba(52, 211, 153, 0.36);
+      --hero-grad: linear-gradient(135deg, rgba(5, 150, 105, 0.56) 0%, rgba(13, 148, 136, 0.38) 60%, rgba(10, 32, 26, 0.7) 100%);
+      --week-grad: linear-gradient(90deg, #10b981 0%, #2dd4bf 55%, #a3e635 100%);
+      --streak-grad: linear-gradient(135deg, rgba(16, 185, 129, 0.38) 0%, rgba(15, 118, 110, 0.35) 100%);
+      --text-main: #f0fdf4;
+      --text-muted: rgba(209, 250, 229, 0.68);
+      --text-dim: rgba(167, 243, 208, 0.48);
+    }
+
+    [data-theme="ocean"] {
+      --bg-base: #050d1d;
+      --bg-blob-1: rgba(37, 99, 235, 0.34);
+      --bg-blob-2: rgba(14, 165, 233, 0.24);
+      --bg-blob-3: rgba(99, 102, 241, 0.2);
+      --surface: rgba(14, 28, 56, 0.6);
+      --surface-strong: rgba(19, 36, 72, 0.82);
+      --surface-hover: rgba(26, 48, 92, 0.72);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-3: #2dd4bf;
+      --accent-glow: rgba(56, 189, 248, 0.4);
+      --hero-grad: linear-gradient(135deg, rgba(37, 99, 235, 0.58) 0%, rgba(14, 165, 233, 0.36) 55%, rgba(14, 28, 56, 0.7) 100%);
+      --week-grad: linear-gradient(90deg, #0ea5e9 0%, #3b82f6 50%, #6366f1 100%);
+      --streak-grad: linear-gradient(135deg, rgba(14, 165, 233, 0.4) 0%, rgba(37, 99, 235, 0.35) 100%);
+      --text-main: #f0f9ff;
+      --text-muted: rgba(224, 242, 254, 0.7);
+      --text-dim: rgba(186, 230, 253, 0.48);
+    }
+
+    [data-theme="amber"] {
+      --bg-base: #130e09;
+      --bg-blob-1: rgba(245, 158, 11, 0.26);
+      --bg-blob-2: rgba(249, 115, 22, 0.2);
+      --bg-blob-3: rgba(234, 179, 8, 0.14);
+      --surface: rgba(34, 25, 18, 0.65);
+      --surface-strong: rgba(46, 33, 22, 0.85);
+      --surface-hover: rgba(58, 42, 28, 0.76);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(251, 191, 36, 0.34);
+      --accent: #fbbf24;
+      --accent-2: #fb923c;
+      --accent-3: #f43f5e;
+      --accent-glow: rgba(251, 191, 36, 0.34);
+      --hero-grad: linear-gradient(135deg, rgba(217, 119, 6, 0.52) 0%, rgba(180, 83, 9, 0.34) 55%, rgba(34, 25, 18, 0.72) 100%);
+      --week-grad: linear-gradient(90deg, #f59e0b 0%, #f97316 55%, #ef4444 100%);
+      --streak-grad: linear-gradient(135deg, rgba(245, 158, 11, 0.36) 0%, rgba(234, 88, 12, 0.3) 100%);
+      --text-main: #fffbeb;
+      --text-muted: rgba(254, 243, 199, 0.7);
+      --text-dim: rgba(253, 230, 138, 0.48);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Manrope', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient animated nebula blobs */
+    .nebula-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .nebula-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(110px);
+      opacity: 0.9;
+      animation: floatBlob 18s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 52vw; height: 52vw; top: -18vw; left: -10vw; background: var(--bg-blob-1); }
+    .blob-2 { width: 46vw; height: 46vw; bottom: -16vw; right: -8vw; background: var(--bg-blob-2); animation-delay: -6s; }
+    .blob-3 { width: 38vw; height: 38vw; top: 32vh; left: 38vw; background: var(--bg-blob-3); animation-delay: -12s; }
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -25px) scale(1.08); }
+    }
+
+    /* Optional Snow Canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Glassmorphic Card */
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .glass-hero {
+      background: var(--hero-grad);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .glass-streak {
+      background: var(--streak-grad);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+    }
+    .glass-sidebar {
+      background: rgba(17, 13, 34, 0.68);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border-right: 1px solid var(--border);
+    }
+    [data-theme="obsidian"] .glass-sidebar { background: rgba(18, 18, 21, 0.78); }
+    [data-theme="emerald"] .glass-sidebar { background: rgba(6, 22, 17, 0.78); }
+    [data-theme="ocean"] .glass-sidebar { background: rgba(9, 19, 40, 0.78); }
+    [data-theme="amber"] .glass-sidebar { background: rgba(24, 17, 11, 0.78); }
+
+    /* Numeric Font Presets */
+    [data-num-font="space"] { --num-font: 'Space Grotesk', 'Manrope', sans-serif; --num-spacing: -0.02em; }
+    [data-num-font="manrope"] { --num-font: 'Manrope', system-ui, sans-serif; --num-spacing: -0.025em; }
+    [data-num-font="mono"] { --num-font: 'JetBrains Mono', monospace; --num-spacing: -0.03em; }
+    [data-num-font="chakra"] { --num-font: 'Chakra Petch', 'JetBrains Mono', sans-serif; --num-spacing: 0.03em; }
+    [data-num-font="unbounded"] { --num-font: 'Unbounded', 'Manrope', sans-serif; --num-spacing: -0.03em; }
+    [data-num-font="pixel"] { --num-font: 'Pixelify Sans', 'JetBrains Mono', monospace; --num-spacing: 0.04em; }
+
+    /* LED Numeric Counter Styling */
+    .led-num {
+      font-family: var(--num-font, 'Space Grotesk', 'Manrope', sans-serif);
+      letter-spacing: var(--num-spacing, -0.02em);
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    /* Drag handle highlight */
+    .bento-card.dragging {
+      opacity: 0.45;
+      transform: scale(0.98);
+      border: 1px dashed var(--accent);
+    }
+    .bento-card.drag-over {
+      border: 1.5px solid var(--accent-2);
+      box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.25);
+    }
+
+    /* Custom Thin Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
+
+    /* Inputs & range sliders */
+    .glass-input {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .glass-input:focus {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.11);
+    }
+    input[type="range"] {
+      accent-color: var(--accent);
+    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      transition: all 0.18s ease;
+    }
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b0714;
+      font-weight: 700;
+      border-radius: 12px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-accent:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    /* Responsive Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .span-3 { grid-column: span 3 / span 3; }
+    .span-4 { grid-column: span 4 / span 4; }
+    .span-6 { grid-column: span 6 / span 6; }
+    .span-12 { grid-column: span 12 / span 12; }
+
+    @media (max-width: 1279px) {
+      .span-3 { grid-column: span 6 / span 6; }
+      .span-4 { grid-column: span 6 / span 6; }
+      .span-6 { grid-column: span 12 / span 12; }
+    }
+    @media (max-width: 767px) {
+      .bento-grid { gap: 12px; }
+      .span-3, .span-4, .span-6, .span-12 { grid-column: span 12 / span 12; }
+    }
+
+    /* Nav active */
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.24), rgba(244, 114, 182, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body data-theme="lavender" data-num-font="space" class="antialiased selection:bg-purple-500/40">
+
+  <!-- Ambient Background -->
+  <div class="nebula-bg">
+    <div class="nebula-blob blob-1"></div>
+    <div class="nebula-blob blob-2"></div>
+    <div class="nebula-blob blob-3"></div>
+  </div>
+  <!-- Optional Snow Canvas -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Main App Shell -->
+  <div class="relative z-10 flex min-h-screen">
+
+    <!-- Left Frosted Sidebar (Desktop) -->
+    <aside class="hidden md:flex flex-col w-60 lg:w-64 shrink-0 glass-sidebar p-4 sticky top-0 h-screen justify-between">
+      <div>
+        <!-- Brand -->
+        <div class="flex items-center gap-3 px-2 py-2 mb-6">
+          <div class="w-10 h-10 rounded-2xl flex items-center justify-center shadow-lg" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">
+            <svg class="w-6 h-6 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-extrabold text-lg leading-tight tracking-tight">Plandy</div>
+            <div class="text-xs font-semibold tracking-widest opacity-60">2027 EDITION</div>
+          </div>
+        </div>
+
+        <!-- 7 Nav Tabs -->
+        <nav id="desktop-nav" class="flex flex-col gap-1.5"></nav>
+      </div>
+
+      <!-- Bottom 2027 Countdown Decorative Card -->
+      <div class="glass-card p-4 text-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background: radial-gradient(circle at 50% 30%, var(--accent), transparent 70%);"></div>
+        <div class="relative z-10">
+          <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center border border-white/25 mb-2" style="background: radial-gradient(circle, rgba(255,255,255,0.12), transparent);">
+            <span class="led-num text-2xl font-bold tracking-wider">2027</span>
+          </div>
+          <div id="sidebar-countdown-label" class="text-xs text-white/75 font-medium">Загрузка...</div>
+          <div id="sidebar-countdown-bar" class="w-full h-1.5 bg-white/10 rounded-full mt-2 overflow-hidden">
+            <div class="h-full rounded-full" style="width: 60%; background: var(--week-grad);"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 flex flex-col pb-24 md:pb-8">
+      <!-- Top Toolbar -->
+      <header class="sticky top-0 z-30 px-4 md:px-6 py-3.5 backdrop-blur-xl bg-black/15 border-b border-white/10">
+        <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+          <!-- Date & Greeting -->
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="md:hidden w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">
+              <span class="font-extrabold text-slate-950 text-sm">P</span>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h1 id="header-greeting" class="text-base md:text-lg font-bold truncate">Добрый день</h1>
+                <span id="header-clock" class="font-mono text-xs px-2 py-0.5 rounded-full bg-white/10 border border-white/10 text-white/90">08:32</span>
+              </div>
+              <p id="header-date" class="text-xs text-white/60 truncate">Понедельник, 21 декабря 2026</p>
+            </div>
+          </div>
+
+          <!-- Right Controls -->
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Theme Dots -->
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/5 border border-white/10" title="Тема оформления">
+              <button data-set-theme="lavender" class="w-4 h-4 rounded-full bg-gradient-to-tr from-violet-500 to-pink-400 ring-2 ring-transparent hover:scale-110 transition" title="Лаванда"></button>
+              <button data-set-theme="obsidian" class="w-4 h-4 rounded-full bg-gradient-to-tr from-zinc-700 to-zinc-300 ring-2 ring-transparent hover:scale-110 transition" title="Обсидиан"></button>
+              <button data-set-theme="emerald" class="w-4 h-4 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-300 ring-2 ring-transparent hover:scale-110 transition" title="Изумруд"></button>
+              <button data-set-theme="ocean" class="w-4 h-4 rounded-full bg-gradient-to-tr from-blue-600 to-sky-300 ring-2 ring-transparent hover:scale-110 transition" title="Океан"></button>
+              <button data-set-theme="amber" class="w-4 h-4 rounded-full bg-gradient-to-tr from-amber-600 to-yellow-300 ring-2 ring-transparent hover:scale-110 transition" title="Янтарь"></button>
+            </div>
+
+            <!-- Number font switcher -->
+            <button id="open-numfont-btn" class="btn-glass px-2.5 py-1.5 text-xs font-mono flex items-center gap-1.5" title="Шрифт чисел">
+              <span class="font-bold">123</span><span class="hidden sm:inline font-sans">Шрифт</span>
+            </button>
+
+            <!-- Snow toggle -->
+            <button id="snow-toggle-btn" class="btn-glass px-2.5 py-1.5 text-xs flex items-center gap-1.5" title="Снег">
+              <span>❄️</span><span class="hidden sm:inline">Снег</span>
+            </button>
+
+            <!-- Quick Command Ctrl+K -->
+            <button id="open-cmd-btn" class="btn-glass px-2.5 py-1.5 text-xs flex items-center gap-1.5 text-white/80" title="Быстрая команда (Ctrl+K)">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <span class="hidden lg:inline">Команда</span>
+              <kbd class="hidden lg:inline text-[10px] px-1 rounded bg-white/10 font-mono">⌘K</kbd>
+            </button>
+
+            <!-- Configure Widgets -->
+            <button id="open-widgets-modal-btn" class="btn-glass px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+              <span class="hidden sm:inline">Настроить плашки</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Preset Pills (only on Today tab) -->
+        <div id="preset-bar" class="max-w-[1600px] mx-auto mt-2.5 flex items-center gap-2 overflow-x-auto pb-0.5">
+          <span class="text-[11px] uppercase tracking-wider text-white/45 font-semibold shrink-0 mr-1">Пресеты:</span>
+          <button data-preset="all" class="preset-pill px-3 py-1 rounded-full text-xs font-semibold border transition shrink-0">Все плашки</button>
+          <button data-preset="focus" class="preset-pill px-3 py-1 rounded-full text-xs font-semibold border transition shrink-0">Фокус</button>
+          <button data-preset="health" class="preset-pill px-3 py-1 rounded-full text-xs font-semibold border transition shrink-0">Здоровье</button>
+          <button data-preset="minimal" class="preset-pill px-3 py-1 rounded-full text-xs font-semibold border transition shrink-0">Минимализм</button>
+        </div>
+      </header>
+
+      <!-- Active Page View Container -->
+      <section id="view-container" class="flex-1 w-full max-w-[1600px] mx-auto p-4 md:p-6"></section>
+    </main>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-sidebar border-t border-white/15 px-1.5 py-1.5 flex items-center justify-around"></nav>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div id="modal-box" class="glass-card w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 md:p-6 border border-white/20 shadow-2xl"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /* =========================================================================
+       PLANDY 2027 — COMPLETE STATE, STORAGE, RENDERERS & INTERACTIVITY
+       ========================================================================= */
+    const STORAGE_KEY = 'plandy_2027_state_v2';
+    const PREV_STORAGE_KEY = 'plandy_2027_state_v1';
+
+
+    const WIDGET_META = [
+      { id: 'water', title: 'Вода и время суток', span: 'span-6', desc: 'Герой-карточка гидратации с кольцом' },
+      { id: 'vitamins', title: 'Витамины и добавки', span: 'span-3', desc: 'Чек-лист добавок на день' },
+      { id: 'weekSpark', title: 'Неделя за неделей', span: 'span-3', desc: 'Спарклайн и рефлексия недели' },
+      { id: 'weekPct', title: 'За неделю %', span: 'span-3', desc: 'Прогресс выполнения целей недели' },
+      { id: 'streak', title: 'Стрик / Серия дней', span: 'span-3', desc: 'Активная серия и рекорд' },
+      { id: 'mood', title: 'Как настроение?', span: 'span-4', desc: 'Погода настроения и заметка' },
+      { id: 'steps', title: 'Шаги', span: 'span-4', desc: 'LED-счётчик шагов за день' },
+      { id: 'reading', title: 'Чтение', span: 'span-4', desc: 'LED-счётчик страниц и книга' },
+      { id: 'challenges', title: 'Челленджи', span: 'span-4', desc: 'Трекинг от 5 до 30 дней' },
+      { id: 'balance', title: 'Колесо баланса', span: 'span-4', desc: 'Радар 8 сфер жизни' },
+      { id: 'medals', title: 'Медали недели', span: 'span-4', desc: 'Динамические награды и бейджи' },
+      { id: 'note', title: 'Заметка дня', span: 'span-4', desc: 'Быстрая мысль или цитата дня' },
+      { id: 'stars', title: 'Твои звёзды', span: 'span-4', desc: 'XP, уровень и прогресс' },
+      { id: 'stretch', title: 'Растяжка / Таймер', span: 'span-4', desc: 'Быстрый таймер 5/10/15 мин' },
+      { id: 'todo', title: 'Задачи дня / To-Do', span: 'span-6', desc: 'Список задач с приоритетами' },
+      { id: 'mit', title: 'Топ-3 приоритета дня', span: 'span-6', desc: 'Главные задачи и благодарность' },
+      { id: 'habits', title: 'Трекер привычек', span: 'span-6', desc: 'Матрица привычек Пн–Вс' },
+      { id: 'pomodoro', title: 'Фокус / Помодоро', span: 'span-4', desc: 'Таймер работы и отдыха' },
+      { id: 'sleep', title: 'Сон и энергия', span: 'span-4', desc: 'Часы сна, качество и бодрость' },
+      { id: 'workout', title: 'Тренировки', span: 'span-4', desc: 'Лог тренировки за день' },
+      { id: 'nutrition', title: 'Питание и БЖУ', span: 'span-6', desc: 'Калории и приёмы пищи' },
+      { id: 'finance', title: 'Финансы и расходы', span: 'span-6', desc: 'Расходы, доходы и бюджет' },
+      { id: 'schedule', title: 'Расписание дня', span: 'span-6', desc: 'Таймлайн событий дня' },
+      { id: 'deadlines', title: 'Дедлайны / Отсчёт', span: 'span-3', desc: 'Важные даты и события' },
+      { id: 'clean', title: 'Чистые дни', span: 'span-3', desc: 'Счётчик воздержания' },
+    ];
+
+    const PRESETS = {
+      all: WIDGET_META.map(w => w.id),
+      focus: ['mit', 'todo', 'pomodoro', 'schedule', 'stars', 'note', 'streak', 'weekPct', 'deadlines'],
+      health: ['water', 'steps', 'vitamins', 'sleep', 'workout', 'nutrition', 'stretch', 'mood', 'clean'],
+      minimal: ['water', 'mit', 'todo', 'mood', 'steps', 'reading', 'note']
+    };
+
+    const CHALLENGE_CATALOG = [
+      { id: 'nosugar', title: 'Без сахара', days: 30, desc: '30 дней без добавленного сахара и сладостей' },
+      { id: 'steps10k', title: '10 000 шагов', days: 14, desc: 'Ежедневная прогулка для тонуса и энергии' },
+      { id: 'read21', title: 'Чтение каждый день', days: 21, desc: 'Минимум 20 страниц полезной или художественной книги' },
+      { id: 'nofastfood', title: 'Без фастфуда', days: 14, desc: 'Только домашняя и сбалансированная еда' },
+      { id: 'morning', title: 'Утренняя зарядка', days: 7, desc: '10 минут разминки сразу после пробуждения' },
+    ];
+
+    const MEDALS_DEF = [
+      { id: 'water', title: 'Водный баланс', icon: '💧', check: s => s.water.current >= s.water.goal },
+      { id: 'steps', title: '10к шагов', icon: '👟', check: s => s.steps.current >= s.steps.goal },
+      { id: 'streak7', title: 'Серия 7 дней', icon: '🔥', check: s => s.streak.current >= 7 },
+      { id: 'reader', title: 'Читатель', icon: '📖', check: s => s.reading.pages >= s.reading.goal },
+      { id: 'focus', title: 'Фокус-сессия', icon: '🎯', check: s => s.pomodoro.sessionsToday >= 1 },
+      { id: 'vitamins', title: 'Витамины', icon: '💊', check: s => s.vitamins.length > 0 && s.vitamins.every(v => v.done) },
+    ];
+
+    const DAYS_RU = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+
+    const NAV_ITEMS = [
+      { id: 'today', label: 'Сегодня', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
+      { id: 'week', label: 'Неделя', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
+      { id: 'journal', label: 'Дневник', icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253' },
+      { id: 'chat', label: 'Чат', icon: 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z' },
+      { id: 'ideas', label: 'Идеи', icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z' },
+      { id: 'goals', label: 'Цели', icon: 'M13 10V3L4 14h7v7l9-11h-7z' },
+      { id: 'profile', label: 'Профиль', icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z' },
+    ];
+
+    const NUM_FONTS = [
+      { id: 'space', label: 'Space Grotesk', desc: 'Современный чистый', family: "'Space Grotesk', 'Manrope', sans-serif", spacing: '-0.02em' },
+      { id: 'manrope', label: 'Manrope', desc: 'Классический (как текст)', family: "'Manrope', system-ui, sans-serif", spacing: '-0.025em' },
+      { id: 'mono', label: 'JetBrains Mono', desc: 'Техничный моноширинный', family: "'JetBrains Mono', monospace", spacing: '-0.03em' },
+      { id: 'chakra', label: 'Chakra Petch', desc: 'Футуристичный LED', family: "'Chakra Petch', 'JetBrains Mono', sans-serif", spacing: '0.03em' },
+      { id: 'unbounded', label: 'Unbounded', desc: 'Широкий акцентный', family: "'Unbounded', 'Manrope', sans-serif", spacing: '-0.03em' },
+      { id: 'pixel', label: 'Pixelify Sans', desc: 'Пиксельный ретро', family: "'Pixelify Sans', 'JetBrains Mono', monospace", spacing: '0.04em' },
+    ];
+
+    function defaultState() {
+      const todayISO = new Date().toISOString().slice(0, 10);
+      return {
+        activeTab: 'today',
+        theme: 'lavender',
+        numFont: 'space',
+        snow: true,
+        currency: '€',
+        preset: 'all',
+        widgetOrder: WIDGET_META.map(w => w.id),
+        enabledWidgets: Object.fromEntries(WIDGET_META.map(w => [w.id, true])),
+        water: { current: 0, goal: 8, mlPerGlass: 250 },
+        vitamins: [
+          { id: 'v1', name: 'Витамин D3 + K2', time: 'Утром с едой', done: false },
+          { id: 'v2', name: 'Цинк пиколинат', time: 'После обеда', done: false },
+          { id: 'v3', name: 'Креатин 5г', time: 'После тренировки', done: false },
+          { id: 'v4', name: 'Магний глицинат', time: 'Перед сном', done: false },
+        ],
+        streak: { current: 0, best: 0 },
+        mood: { level: 2, note: '' },
+        steps: { current: 0, goal: 10000 },
+        reading: { pages: 0, goal: 30, book: '' },
+        challenge: {
+          title: '10 000 шагов',
+          days: 14,
+          completed: []
+        },
+        balance: [
+          { label: 'Здоровье', value: 0 },
+          { label: 'Учёба/Работа', value: 0 },
+          { label: 'Финансы', value: 0 },
+          { label: 'Друзья', value: 0 },
+          { label: 'Семья', value: 0 },
+          { label: 'Отдых', value: 0 },
+          { label: 'Развитие', value: 0 },
+          { label: 'Энергия', value: 0 },
+        ],
+        note: '',
+        xpBonus: 0,
+        todos: [],
+        todoFilter: 'all',
+        mit: ['', '', ''],
+        gratitude: ['', '', ''],
+        habits: [
+          { id: 'h1', name: 'Уход за лицом', days: [false, false, false, false, false, false, false] },
+          { id: 'h2', name: 'Зарядка 10 мин', days: [false, false, false, false, false, false, false] },
+          { id: 'h3', name: 'Английский 20 мин', days: [false, false, false, false, false, false, false] },
+          { id: 'h4', name: 'Программирование', days: [false, false, false, false, false, false, false] },
+        ],
+        pomodoro: { workMin: 25, breakMin: 5, task: '', sessionsToday: 0 },
+        sleep: { bed: '00:00', wake: '00:00', quality: 0, energy: 0 },
+        workout: { type: 'Отдых', duration: 0, note: '', weeklyCount: 0 },
+        nutrition: {
+          goal: { kcal: 2200, p: 150, f: 70, c: 230 },
+          meals: []
+        },
+        finance: {
+          budget: 800,
+          tx: []
+        },
+        schedule: [],
+        deadlines: [
+          { id: 'd1', title: 'Новый год 2027', date: '2027-01-01' },
+        ],
+        clean: [
+          { id: 'c1', title: 'Без сладкого', startDate: todayISO },
+        ],
+        weeklyData: [
+          { day: 'Пн', steps: 0, water: 0, reading: 0, sleep: 0, mood: 0 },
+          { day: 'Вт', steps: 0, water: 0, reading: 0, sleep: 0, mood: 0 },
+          { day: 'Ср', steps: 0, water: 0, reading: 0, sleep: 0, mood: 0 },
+          { day: 'Чт', steps: 0, water: 0, reading: 0, sleep: 0, mood: 0 },
+          { day: 'Пт', steps: 0, water: 0, reading: 0, sleep: 0, mood: 0 },
+          { day: 'Сб', steps: 0, water: 0, reading: 0, sleep: 0, mood: 0 },
+          { day: 'Вс', steps: 0, water: 0, reading: 0, sleep: 0, mood: 0 },
+        ],
+        weekReflection: { wins: '', improve: '', nextFocus: '' },
+        journal: [],
+        chat: [
+          { role: 'bot', text: 'Привет! Я твой локальный ассистент Plandy 2027. Я вижу все твои показатели и могу обновлять их командами вроде `/вода +1`, `/шаги +1000`, `/чтение +10`, `/задача купить кофе`, `/расход 15 еда`.' }
+        ],
+        ideas: [
+          { id: 'i1', title: 'Идея YouTube-ролика', text: 'Сделать разбор моей системы планирования на 2027 год с шаблонами.', tag: '#контент', color: '#f472b6', pinned: true },
+          { id: 'i2', title: 'Пет-проект', text: 'Трекер привычек с виджетами и синхронизацией через JSON.', tag: '#проект', color: '#a78bfa', pinned: false },
+          { id: 'i3', title: 'Список книг', text: 'Прочитать «Мастер и Маргарита», «Думай медленно... решай быстро».', tag: '#учёба', color: '#38bdf8', pinned: false },
+        ],
+        goals: [
+          {
+            id: 'g1', title: 'Выучить английский до B2', category: 'Учёба', deadline: '2027-06-30', expanded: true,
+            steps: [
+              { id: 'gs1', text: 'Пройти курс грамматики', done: false },
+              { id: 'gs2', text: 'Посмотреть 10 сериалов в оригинале', done: false },
+              { id: 'gs3', text: 'Сдать пробный тест', done: false },
+            ]
+          },
+          {
+            id: 'g2', title: 'Накопить финансовую подушку', category: 'Финансы', deadline: '2027-12-31', expanded: false,
+            steps: [
+              { id: 'gs4', text: 'Отложить 1-й месяц расходов', done: false },
+              { id: 'gs5', text: 'Автоматизировать переводы 15% дохода', done: false },
+              { id: 'gs6', text: 'Достичь цели в 6 месяцев', done: false },
+            ]
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...defaultState(), ...parsed };
+        }
+        // Переносим только настройки оформления и раскладки, все показатели — с нуля
+        const fresh = defaultState();
+        const prevRaw = localStorage.getItem(PREV_STORAGE_KEY);
+        if (prevRaw) {
+          const prev = JSON.parse(prevRaw);
+          ['theme', 'numFont', 'snow', 'currency', 'preset', 'widgetOrder', 'enabledWidgets'].forEach(k => {
+            if (prev[k] !== undefined) fresh[k] = prev[k];
+          });
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+        return fresh;
+      } catch (e) {
+        return defaultState();
+      }
+    }
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    /* Timer states (not persisted while ticking) */
+    let stretchTimer = { sec: 600, total: 600, running: false, interval: null };
+    let pomoTimer = { sec: 1500, total: 1500, mode: 'work', running: false, interval: null };
+
+    /* Audio Beep via Web Audio API */
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.62);
+      } catch (e) {}
+    }
+
+    /* Toast */
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto glass-card px-4 py-2.5 text-sm font-medium flex items-center gap-2 border border-white/20 shadow-xl transition-all duration-300 translate-y-2 opacity-0';
+      el.innerHTML = `<span style="color:var(--accent)">✦</span><span>${escapeHtml(msg)}</span>`;
+      container.appendChild(el);
+      requestAnimationFrame(() => { el.classList.remove('translate-y-2', 'opacity-0'); });
+      setTimeout(() => {
+        el.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    /* Calculate dynamic XP / Stars */
+    function calcStars() {
+      let pts = state.xpBonus || 0;
+      pts += state.water.current * 5;
+      pts += state.vitamins.filter(v => v.done).length * 10;
+      pts += Math.floor(state.steps.current / 500) * 5;
+      pts += state.reading.pages * 2;
+      pts += state.todos.filter(t => t.done).length * 15;
+      pts += state.pomodoro.sessionsToday * 25;
+      return pts;
+    }
+
+    function calcWeekCompletionPct() {
+      let total = 0, done = 0;
+      total += state.water.goal; done += Math.min(state.water.current, state.water.goal);
+      total += state.vitamins.length; done += state.vitamins.filter(v => v.done).length;
+      total += state.todos.length; done += state.todos.filter(t => t.done).length;
+      total += state.habits.length * 7;
+      state.habits.forEach(h => { done += h.days.filter(Boolean).length; });
+      if (!total) return 0;
+      return Math.min(100, Math.round((done / total) * 100));
+    }
+
+    function getTimeOfDay() {
+      const h = new Date().getHours();
+      if (h >= 5 && h < 12) return { label: 'УТРО', greet: 'Доброе утро' };
+      if (h >= 12 && h < 18) return { label: 'ДЕНЬ', greet: 'Добрый день' };
+      if (h >= 18 && h < 23) return { label: 'ВЕЧЕР', greet: 'Добрый вечер' };
+      return { label: 'НОЧЬ', greet: 'Спокойной ночи' };
+    }
+
+    /* =========================================================================
+       MODAL HELPER
+       ========================================================================= */
+    function openModal(html) {
+      const root = document.getElementById('modal-root');
+      const box = document.getElementById('modal-box');
+      box.innerHTML = html;
+      root.classList.remove('hidden');
+      root.classList.add('flex');
+    }
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      root.classList.add('hidden');
+      root.classList.remove('flex');
+    }
+    document.getElementById('modal-root').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-root') closeModal();
+    });
+
+    /* =========================================================================
+       HEADER, CLOCK, THEME, SNOW
+       ========================================================================= */
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.body.setAttribute('data-theme', theme);
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.classList.toggle('ring-white', btn.dataset.setTheme === theme);
+        btn.classList.toggle('ring-transparent', btn.dataset.setTheme !== theme);
+      });
+      saveState();
+    }
+
+    function applyNumFont(fontId) {
+      const valid = NUM_FONTS.some(f => f.id === fontId) ? fontId : 'space';
+      state.numFont = valid;
+      document.body.setAttribute('data-num-font', valid);
+      saveState();
+    }
+
+    function openNumFontModal() {
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold">Шрифт чисел</h3>
+          <button onclick="closeModal()" class="text-white/50 hover:text-white">✕</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${NUM_FONTS.map(f => `
+            <button onclick="applyNumFont('${f.id}');openNumFontModal();showToast('Шрифт: ${f.label}')" class="p-3 rounded-2xl text-left border transition ${state.numFont===f.id ? 'bg-white/20 border-white/45 shadow-lg' : 'bg-white/5 border-white/10 hover:bg-white/10'}">
+              <div class="text-xs font-bold">${f.label}</div>
+              <div class="text-[10px] text-white/55 mb-2">${f.desc}</div>
+              <div class="text-2xl font-bold tabular-nums" style="font-family:${f.family};letter-spacing:${f.spacing}">7 200 · 38%</div>
+            </button>
+          `).join('')}
+        </div>
+        <button onclick="closeModal()" class="btn-accent w-full py-2 text-sm mt-4">Готово</button>
+      `);
+    }
+
+    function updateClockAndCountdown() {
+      const now = new Date();
+      const tod = getTimeOfDay();
+      const greetEl = document.getElementById('header-greeting');
+      const clockEl = document.getElementById('header-clock');
+      const dateEl = document.getElementById('header-date');
+      const cdLabelEl = document.getElementById('sidebar-countdown-label');
+      const cdBarFill = document.querySelector('#sidebar-countdown-bar > div');
+
+      if (greetEl) greetEl.textContent = tod.greet;
+      if (clockEl) {
+        clockEl.textContent = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+      }
+      if (dateEl) {
+        const formatted = now.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        dateEl.textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+      }
+
+      if (cdLabelEl && cdBarFill) {
+        const target = new Date('2027-01-01T00:00:00');
+        const diffMs = target - now;
+        if (diffMs > 0) {
+          const daysLeft = Math.ceil(diffMs / 86400000);
+          const yearStart = new Date(now.getFullYear(), 0, 1);
+          const pct = Math.min(100, Math.max(0, Math.round(((now - yearStart) / (target - yearStart)) * 100)));
+          const word = daysLeft % 10 === 1 && daysLeft % 100 !== 11 ? 'день' : ([2,3,4].includes(daysLeft % 10) && ![12,13,14].includes(daysLeft % 100) ? 'дня' : 'дней');
+          cdLabelEl.textContent = `До 2027 года: ${daysLeft} ${word}`;
+          cdBarFill.style.width = `${pct}%`;
+        } else {
+          const yearStart = new Date(2027, 0, 1);
+          const yearEnd = new Date(2028, 0, 1);
+          const pct = Math.min(100, Math.max(0, Math.round(((now - yearStart) / (yearEnd - yearStart)) * 100)));
+          cdLabelEl.textContent = `Прошло ${pct}% 2027 года`;
+          cdBarFill.style.width = `${pct}%`;
+        }
+      }
+    }
+
+    /* Snow Canvas */
+    let snowFlakes = [];
+    let snowAnimId = null;
+    function initSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      snowFlakes = Array.from({ length: 55 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.2 + 0.8,
+        d: Math.random() * 0.6 + 0.25,
+        a: Math.random() * 0.55 + 0.2
+      }));
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (state.snow) {
+          snowFlakes.forEach(f => {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+            ctx.fill();
+            f.y += f.d;
+            f.x += Math.sin(f.y * 0.01) * 0.35;
+            if (f.y > canvas.height) { f.y = -4; f.x = Math.random() * canvas.width; }
+          });
+        }
+        snowAnimId = requestAnimationFrame(draw);
+      }
+      if (!snowAnimId) draw();
+    }
+
+    /* =========================================================================
+       NAVIGATION
+       ========================================================================= */
+    function renderNav() {
+      const desktop = document.getElementById('desktop-nav');
+      const mobile = document.getElementById('mobile-nav');
+      desktop.innerHTML = NAV_ITEMS.map(item => `
+        <button data-nav="${item.id}" class="nav-item ${state.activeTab === item.id ? 'active' : 'text-white/65 hover:text-white hover:bg-white/5 border border-transparent'} flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition w-full text-left">
+          <svg class="w-4.5 h-4.5 shrink-0" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="${item.icon}"/></svg>
+          <span>${item.label}</span>
+        </button>
+      `).join('');
+      mobile.innerHTML = NAV_ITEMS.map(item => `
+        <button data-nav="${item.id}" class="flex flex-col items-center justify-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-semibold transition ${state.activeTab === item.id ? 'text-white bg-white/10' : 'text-white/55'}">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="${item.icon}"/></svg>
+          <span>${item.label}</span>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.onclick = () => {
+          state.activeTab = btn.dataset.nav;
+          saveState();
+          renderApp();
+        };
+      });
+
+      const presetBar = document.getElementById('preset-bar');
+      presetBar.style.display = state.activeTab === 'today' ? 'flex' : 'none';
+      document.querySelectorAll('.preset-pill').forEach(p => {
+        const active = p.dataset.preset === state.preset;
+        p.className = `preset-pill px-3 py-1 rounded-full text-xs font-semibold border transition shrink-0 ${active ? 'bg-white/20 border-white/35 text-white' : 'bg-white/5 border-white/10 text-white/65 hover:text-white'}`;
+      });
+    }
+
+    /* =========================================================================
+       BENTO WIDGET RENDERERS (25 WIDGETS)
+       ========================================================================= */
+    function renderWidget(id) {
+      const meta = WIDGET_META.find(w => w.id === id);
+      if (!meta || !state.enabledWidgets[id]) return '';
+
+      const dragHandle = `<button class="drag-handle cursor-grab active:cursor-grabbing text-white/30 hover:text-white/80 p-1 rounded" title="Перетащить">⋮⋮</button>`;
+
+      // 1. Water Hero
+      if (id === 'water') {
+        const pct = Math.min(100, (state.water.current / Math.max(1, state.water.goal)) * 100);
+        const r = 46, circ = 2 * Math.PI * r;
+        const offset = circ - (pct / 100) * circ;
+        const left = Math.max(0, state.water.goal - state.water.current);
+        const liters = ((state.water.current * state.water.mlPerGlass) / 1000).toFixed(2);
+        const tod = getTimeOfDay();
+        return `
+          <div class="bento-card ${meta.span} glass-hero p-5 flex flex-col justify-between relative overflow-hidden" draggable="true" data-wid="water">
+            <div class="flex items-start justify-between gap-2 relative z-10">
+              <div>
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="text-[11px] font-bold tracking-widest px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20">${tod.label}</span>
+                  <span class="text-xs text-white/75">${liters} л выпито</span>
+                </div>
+                <p class="text-sm md:text-base font-semibold text-white/95 max-w-xs leading-snug">
+                  ${left > 0 ? `Ещё ${left} стакан${left===1?'':(left<5?'а':'ов')}, и кольцо воды закрыто. Ты сможешь.` : 'Отлично! Дневное кольцо воды полностью закрыто 🎉'}
+                </p>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="openWaterSettings()" class="btn-glass p-1.5 text-white/75 hover:text-white" title="Настроить цель">⚙️</button>
+                ${dragHandle}
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-4 mt-4 relative z-10">
+              <div class="flex items-center gap-2">
+                <button onclick="changeWater(-1)" class="btn-glass w-10 h-10 text-lg font-bold flex items-center justify-center">−</button>
+                <div class="px-3 text-center">
+                  <div class="led-num text-2xl font-bold leading-none">${state.water.current}/${state.water.goal}</div>
+                  <div class="text-[10px] text-white/60 mt-0.5">стаканов</div>
+                </div>
+                <button onclick="changeWater(1)" class="btn-accent w-10 h-10 text-lg font-bold flex items-center justify-center shadow-lg">+</button>
+              </div>
+              <svg class="w-24 h-24 shrink-0 -rotate-90" viewBox="0 0 110 110">
+                <circle cx="55" cy="55" r="${r}" stroke="rgba(255,255,255,0.16)" stroke-width="10" fill="none"/>
+                <circle cx="55" cy="55" r="${r}" stroke="url(#waterGrad)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" style="transition: stroke-dashoffset 0.5s ease;"/>
+                <defs><linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#f472b6"/></linearGradient></defs>
+              </svg>
+            </div>
+          </div>`;
+      }
+
+      // 2. Vitamins
+      if (id === 'vitamins') {
+        const done = state.vitamins.filter(v => v.done).length;
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="vitamins">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2"><span class="text-sm font-bold">💊 Витамины</span><span class="text-xs px-2 py-0.5 rounded-full bg-white/10 font-mono">${done}/${state.vitamins.length}</span></div>
+              ${dragHandle}
+            </div>
+            <div class="space-y-1.5 max-h-36 overflow-y-auto pr-1">
+              ${state.vitamins.map(v => `
+                <div class="flex items-center justify-between gap-2 p-1.5 rounded-xl hover:bg-white/5 transition group">
+                  <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+                    <input type="checkbox" ${v.done?'checked':''} onchange="toggleVitamin('${v.id}')" class="accent-purple-400 w-4 h-4 rounded" />
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold truncate ${v.done?'line-through text-white/45':''}">${escapeHtml(v.name)}</div>
+                      <div class="text-[10px] text-white/45 truncate">${escapeHtml(v.time)}</div>
+                    </div>
+                  </label>
+                  <button onclick="deleteVitamin('${v.id}')" class="opacity-0 group-hover:opacity-100 text-white/40 hover:text-rose-400 text-xs px-1">✕</button>
+                </div>
+              `).join('')}
+            </div>
+            <button onclick="openAddVitamin()" class="btn-glass w-full py-1.5 mt-2 text-xs font-semibold text-white/80">+ Добавить</button>
+          </div>`;
+      }
+
+      // 3. Week Sparkline
+      if (id === 'weekSpark') {
+        const bars = state.weeklyData.map(d => {
+          const h = d.steps > 0 ? Math.max(18, Math.min(100, Math.round((d.steps / 10000) * 100))) : 0;
+          return `<div class="flex-1 flex flex-col items-center gap-1"><div class="w-full h-12 rounded-lg bg-white/5 flex items-end overflow-hidden"><div class="w-full rounded-t-md" style="height:${h}%; background: var(--accent);"></div></div><span class="text-[10px] text-white/50">${d.day}</span></div>`;
+        }).join('');
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="weekSpark">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-white/75">Неделя за неделей</span>
+              ${dragHandle}
+            </div>
+            <div class="flex items-end gap-1.5 my-1">${bars}</div>
+            <button onclick="openWeekReflection()" class="btn-glass w-full py-1.5 mt-2 text-xs font-semibold">✦ Как прошла неделя?</button>
+          </div>`;
+      }
+
+      // 4. Week %
+      if (id === 'weekPct') {
+        const pct = calcWeekCompletionPct();
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="weekPct">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white/70">За неделю</span>
+              ${dragHandle}
+            </div>
+            <div class="my-2">
+              <div class="led-num text-4xl font-bold">${pct}%</div>
+              <div class="w-full h-4 rounded-full bg-white/10 mt-2 overflow-hidden p-0.5">
+                <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background: var(--week-grad);"></div>
+              </div>
+            </div>
+            <div class="text-[11px] text-white/55">Привычки, вода и задачи</div>
+          </div>`;
+      }
+
+      // 5. Streak
+      if (id === 'streak') {
+        return `
+          <div class="bento-card ${meta.span} glass-streak p-4 flex flex-col justify-between" draggable="true" data-wid="streak">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white/80">🔥 Серия дней</span>
+              ${dragHandle}
+            </div>
+            <div class="my-2">
+              <div class="led-num text-4xl font-bold">${state.streak.current} <span class="text-lg font-sans font-semibold opacity-80">д.</span></div>
+              <div class="text-xs text-white/65 mt-1">Рекорд: <b>${state.streak.best} дн.</b></div>
+            </div>
+            <button onclick="incrementStreak()" class="btn-glass py-1 text-xs font-semibold">Отметить сегодня ✓</button>
+          </div>`;
+      }
+
+      // 6. Mood
+      if (id === 'mood') {
+        const moods = [
+          { icon: '⛈️', label: 'Шторм' },
+          { icon: '🌧️', label: 'Дождь' },
+          { icon: '☁️', label: 'Облачно' },
+          { icon: '⛅', label: 'Лёгкие облака' },
+          { icon: '☀️', label: 'Ясно' },
+        ];
+        const cur = moods[state.mood.level] || moods[3];
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="mood">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold">Как настроение?</span>
+              ${dragHandle}
+            </div>
+            <div class="flex items-center justify-between gap-1 my-2">
+              ${moods.map((m, i) => `
+                <button onclick="setMood(${i})" class="flex-1 py-2 rounded-2xl text-2xl transition ${i===state.mood.level ? 'bg-white/20 scale-110 shadow-lg border border-white/25' : 'hover:bg-white/10 opacity-60 hover:opacity-100'}" title="${m.label}">${m.icon}</button>
+              `).join('')}
+            </div>
+            <div class="mt-1">
+              <div class="text-xs font-bold">${cur.label}</div>
+              <input value="${escapeHtml(state.mood.note)}" onchange="state.mood.note=this.value;saveState()" placeholder="Короткая заметка о дне..." class="glass-input w-full mt-1.5 px-2.5 py-1.5 text-xs" />
+            </div>
+          </div>`;
+      }
+
+      // 7. Steps
+      if (id === 'steps') {
+        const pct = Math.min(100, (state.steps.current / Math.max(1, state.steps.goal)) * 100);
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="steps">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold">👟 Шаги</span>
+              <div class="flex items-center gap-1">
+                <button onclick="editStepsModal()" class="text-xs text-white/55 hover:text-white px-1.5 py-0.5 rounded bg-white/5">Ввести</button>
+                ${dragHandle}
+              </div>
+            </div>
+            <div class="my-3 text-center">
+              <div class="led-num text-4xl md:text-5xl font-bold tracking-wider">${state.steps.current.toLocaleString('ru-RU')}</div>
+              <div class="text-xs text-white/55 mt-1">из ${state.steps.goal.toLocaleString('ru-RU')} шагов</div>
+              <div class="w-full h-2 rounded-full bg-white/10 mt-3 overflow-hidden"><div class="h-full rounded-full transition-all" style="width:${pct}%; background: var(--accent-3);"></div></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="addSteps(-500)" class="btn-glass flex-1 py-1.5 text-xs font-bold">−500</button>
+              <button onclick="addSteps(1000)" class="btn-accent flex-1 py-1.5 text-xs font-bold">+1000</button>
+            </div>
+          </div>`;
+      }
+
+      // 8. Reading
+      if (id === 'reading') {
+        const pct = Math.min(100, (state.reading.pages / Math.max(1, state.reading.goal)) * 100);
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="reading">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold">📖 Чтение</span>
+              <div class="flex items-center gap-1">
+                <button onclick="editReadingModal()" class="text-xs text-white/55 hover:text-white px-1.5 py-0.5 rounded bg-white/5">Цель</button>
+                ${dragHandle}
+              </div>
+            </div>
+            <div class="my-2 text-center">
+              <div class="led-num text-4xl md:text-5xl font-bold">${state.reading.pages}</div>
+              <div class="text-xs text-white/55">страниц сегодня · цель ${state.reading.goal}</div>
+              <div class="text-[11px] text-white/75 truncate mt-1">${state.reading.book ? `«${escapeHtml(state.reading.book)}»` : 'Книга не указана'}</div>
+              <div class="w-full h-2 rounded-full bg-white/10 mt-2 overflow-hidden"><div class="h-full rounded-full transition-all" style="width:${pct}%; background: var(--accent-2);"></div></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="addReading(-1)" class="btn-glass flex-1 py-1.5 text-xs font-bold">−1</button>
+              <button onclick="addReading(1)" class="btn-accent flex-1 py-1.5 text-xs font-bold">+1 стр.</button>
+              <button onclick="addReading(5)" class="btn-glass flex-1 py-1.5 text-xs font-bold">+5</button>
+            </div>
+          </div>`;
+      }
+
+      // 9. Challenges
+      if (id === 'challenges') {
+        const dots = Array.from({ length: Math.min(state.challenge.days, 14) }, (_, i) => {
+          const done = state.challenge.completed.includes(i);
+          return `<button onclick="toggleChallengeDay(${i})" class="w-5 h-5 rounded-full text-[9px] font-bold transition ${done ? 'bg-pink-400 text-slate-950 shadow' : 'bg-white/10 text-white/50 hover:bg-white/20'}">${i+1}</button>`;
+        }).join('');
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="challenges">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-sm font-bold">✦ Челленджи</span>
+              ${dragHandle}
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-white/90">${escapeHtml(state.challenge.title)}</div>
+              <div class="text-[11px] text-white/55 mb-2">${state.challenge.completed.length} / ${state.challenge.days} дней</div>
+              <div class="flex flex-wrap gap-1.5">${dots}</div>
+            </div>
+            <button onclick="openChallengeCatalog()" class="btn-glass w-full py-1.5 mt-3 text-xs font-semibold">Выбрать челлендж</button>
+          </div>`;
+      }
+
+      // 10. Wheel of Balance
+      if (id === 'balance') {
+        const avg = (state.balance.reduce((s, b) => s + b.value, 0) / state.balance.length).toFixed(1);
+        const cx = 60, cy = 60, maxR = 46;
+        const pts = state.balance.map((b, i) => {
+          const angle = (Math.PI * 2 * i) / state.balance.length - Math.PI / 2;
+          const r = (b.value / 10) * maxR;
+          return `${cx + r * Math.cos(angle)},${cy + r * Math.sin(angle)}`;
+        }).join(' ');
+        const spokes = state.balance.map((_, i) => {
+          const angle = (Math.PI * 2 * i) / state.balance.length - Math.PI / 2;
+          return `<line x1="${cx}" y1="${cy}" x2="${cx + maxR * Math.cos(angle)}" y2="${cy + maxR * Math.sin(angle)}" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>`;
+        }).join('');
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="balance">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold">Колесо баланса</span>
+              ${dragHandle}
+            </div>
+            <div class="flex items-center gap-3 my-1">
+              <svg class="w-28 h-28 shrink-0" viewBox="0 0 120 120">
+                <circle cx="${cx}" cy="${cy}" r="${maxR}" fill="none" stroke="rgba(255,255,255,0.1)" />
+                <circle cx="${cx}" cy="${cy}" r="${maxR*0.5}" fill="none" stroke="rgba(255,255,255,0.08)" />
+                ${spokes}
+                <polygon points="${pts}" fill="rgba(167,139,250,0.35)" stroke="var(--accent)" stroke-width="2" />
+              </svg>
+              <div>
+                <div class="led-num text-3xl font-bold">${avg}</div>
+                <div class="text-[11px] text-white/55">средний балл из 10</div>
+                <button onclick="openBalanceModal()" class="btn-glass px-3 py-1 mt-2 text-xs font-semibold">Открыть</button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      // 11. Medals
+      if (id === 'medals') {
+        const unlocked = MEDALS_DEF.filter(m => m.check(state));
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="medals">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold">🏅 Медали недели</span>
+              <div class="flex items-center gap-1"><span class="text-xs font-mono text-white/60">${unlocked.length}/${MEDALS_DEF.length}</span>${dragHandle}</div>
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto py-1">
+              ${MEDALS_DEF.slice(0, 5).map(m => {
+                const ok = m.check(state);
+                return `<div title="${m.title}" class="w-11 h-11 rounded-full shrink-0 flex items-center justify-center text-xl border transition ${ok ? 'bg-white/20 border-amber-300/60 shadow-[0_0_16px_rgba(251,191,36,0.45)]' : 'bg-white/5 border-white/10 grayscale opacity-40'}">${m.icon}</div>`;
+              }).join('')}
+            </div>
+            <button onclick="openMedalsModal()" class="btn-glass w-full py-1.5 mt-2 text-xs font-semibold">Все медали →</button>
+          </div>`;
+      }
+
+      // 12. Note of the day
+      if (id === 'note') {
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col" draggable="true" data-wid="note">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold">✦ Заметка дня</span>
+              ${dragHandle}
+            </div>
+            <textarea onchange="state.note=this.value;saveState()" placeholder="Главная мысль дня..." class="glass-input flex-1 w-full p-2.5 text-xs italic leading-relaxed resize-none min-h-[84px]">${escapeHtml(state.note)}</textarea>
+          </div>`;
+      }
+
+      // 13. Stars / XP
+      if (id === 'stars') {
+        const stars = calcStars();
+        const level = Math.floor(stars / 250) + 1;
+        const pct = Math.round(((stars % 250) / 250) * 100);
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="stars">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold">🌙 Твои звёзды</span>
+              ${dragHandle}
+            </div>
+            <div class="my-2">
+              <div class="flex items-baseline justify-between">
+                <div class="led-num text-3xl font-bold">${stars} XP</div>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-white/10 font-semibold">Уровень ${level}</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-white/10 mt-2 overflow-hidden">
+                <div class="h-full rounded-full" style="width:${pct}%; background: linear-gradient(90deg, var(--accent), var(--accent-2));"></div>
+              </div>
+            </div>
+            <div class="text-[11px] text-white/55">До уровня ${level+1}: ${250 - (stars%250)} XP</div>
+          </div>`;
+      }
+
+      // 14. Stretch / Quick Timer
+      if (id === 'stretch') {
+        const mm = String(Math.floor(stretchTimer.sec / 60)).padStart(2, '0');
+        const ss = String(stretchTimer.sec % 60).padStart(2, '0');
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="stretch">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-sm font-bold">🤸 Растяжка / Таймер</span>
+              ${dragHandle}
+            </div>
+            <div class="flex items-center gap-1.5 my-1">
+              ${[5,10,15].map(m => `<button onclick="setStretchPreset(${m})" class="btn-glass px-2.5 py-1 text-[11px] font-semibold">${m} мин</button>`).join('')}
+            </div>
+            <div id="stretch-display" class="led-num text-4xl font-bold text-center my-1">${mm}:${ss}</div>
+            <div class="flex gap-2">
+              <button onclick="toggleStretchTimer()" class="btn-accent flex-1 py-1.5 text-xs">${stretchTimer.running ? 'Пауза' : 'Старт'}</button>
+              <button onclick="resetStretchTimer()" class="btn-glass px-3 py-1.5 text-xs">Сброс</button>
+            </div>
+          </div>`;
+      }
+
+      // 15. To-Do
+      if (id === 'todo') {
+        const list = state.todos.filter(t => state.todoFilter === 'all' ? true : (state.todoFilter === 'active' ? !t.done : t.done));
+        const activeCount = state.todos.filter(t => !t.done).length;
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col" draggable="true" data-wid="todo">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2"><span class="text-sm font-bold">☑️ Задачи дня</span><span class="text-xs px-2 py-0.5 rounded-full bg-white/10 font-mono">${activeCount} акт.</span></div>
+              <div class="flex items-center gap-1">
+                ${['all','active','done'].map(f => `<button onclick="state.todoFilter='${f}';renderToday()" class="text-[11px] px-2 py-0.5 rounded-full ${state.todoFilter===f?'bg-white/20 text-white':'text-white/50'}">${f==='all'?'Все':f==='active'?'Активные':'Готово'}</button>`).join('')}
+                ${dragHandle}
+              </div>
+            </div>
+            <form onsubmit="addTodoForm(event)" class="flex gap-2 mb-2.5">
+              <input id="todo-input" placeholder="Новая задача..." class="glass-input flex-1 px-3 py-1.5 text-xs" required />
+              <select id="todo-prio" class="glass-input px-2 py-1.5 text-xs bg-slate-900">
+                <option value="Обычный">Обычный</option>
+                <option value="Средний">Средний</option>
+                <option value="Высокий">Высокий</option>
+              </select>
+              <button class="btn-accent px-3 py-1.5 text-xs">+</button>
+            </form>
+            <div class="space-y-1.5 max-h-44 overflow-y-auto pr-1">
+              ${list.map(t => `
+                <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 hover:bg-white/10 transition group">
+                  <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+                    <input type="checkbox" ${t.done?'checked':''} onchange="toggleTodo('${t.id}')" class="accent-pink-400 w-4 h-4" />
+                    <span class="text-xs truncate ${t.done?'line-through text-white/40':'text-white/90'}">${escapeHtml(t.text)}</span>
+                  </label>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 ${t.priority==='Высокий'?'text-rose-300':t.priority==='Средний'?'text-amber-300':'text-white/55'}">${t.priority}</span>
+                    <button onclick="deleteTodo('${t.id}')" class="text-white/35 hover:text-rose-400 text-xs px-1">✕</button>
+                  </div>
+                </div>
+              `).join('') || `<div class="text-xs text-white/40 text-center py-4">Нет задач в этом фильтре</div>`}
+            </div>
+          </div>`;
+      }
+
+      // 16. Top-3 MIT + Gratitude
+      if (id === 'mit') {
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="mit">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold">⭐ Топ-3 приоритета дня</span>
+              ${dragHandle}
+            </div>
+            <div class="space-y-2">
+              ${state.mit.map((txt, i) => `
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#0b0714;">${i+1}</span>
+                  <input value="${escapeHtml(txt)}" onchange="state.mit[${i}]=this.value;saveState()" placeholder="Приоритет ${i+1}..." class="glass-input flex-1 px-3 py-1.5 text-xs" />
+                </div>
+              `).join('')}
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-white/10">
+              <div class="text-[11px] font-semibold text-white/60 mb-1.5">Благодарность дня</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                ${state.gratitude.map((g, i) => `<input value="${escapeHtml(g)}" onchange="state.gratitude[${i}]=this.value;saveState()" class="glass-input px-2.5 py-1 text-[11px]" placeholder="За что спасибо..." />`).join('')}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      // 17. Habit Matrix
+      if (id === 'habits') {
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 overflow-x-auto" draggable="true" data-wid="habits">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold">📅 Трекер привычек</span>
+              <div class="flex items-center gap-1">
+                <button onclick="openAddHabit()" class="btn-glass px-2 py-0.5 text-xs">+ Привычка</button>
+                ${dragHandle}
+              </div>
+            </div>
+            <table class="w-full text-xs min-w-[340px]">
+              <thead>
+                <tr class="text-white/45">
+                  <th class="text-left font-medium pb-2">Привычка</th>
+                  ${DAYS_RU.map(d => `<th class="text-center font-medium pb-2 w-7">${d}</th>`).join('')}
+                  <th class="w-6"></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.habits.map(h => `
+                  <tr class="border-t border-white/5">
+                    <td class="py-2 pr-2 font-medium truncate max-w-[140px]">${escapeHtml(h.name)}</td>
+                    ${h.days.map((done, di) => `
+                      <td class="text-center py-1.5">
+                        <button onclick="toggleHabit('${h.id}', ${di})" class="w-6 h-6 rounded-lg transition ${done ? 'bg-emerald-400 text-slate-950 font-bold shadow' : 'bg-white/10 hover:bg-white/20'}">${done?'✓':''}</button>
+                      </td>
+                    `).join('')}
+                    <td class="text-right"><button onclick="deleteHabit('${h.id}')" class="text-white/30 hover:text-rose-400">✕</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      // 18. Pomodoro
+      if (id === 'pomodoro') {
+        const mm = String(Math.floor(pomoTimer.sec / 60)).padStart(2, '0');
+        const ss = String(pomoTimer.sec % 60).padStart(2, '0');
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="pomodoro">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-sm font-bold">🍅 Помодоро</span>
+              <div class="flex items-center gap-1"><span class="text-[11px] font-mono text-white/60">${state.pomodoro.sessionsToday} сес.</span>${dragHandle}</div>
+            </div>
+            <input value="${escapeHtml(state.pomodoro.task)}" onchange="state.pomodoro.task=this.value;saveState()" placeholder="Над чем фокус?" class="glass-input px-2.5 py-1 text-xs mb-1.5" />
+            <div id="pomo-display" class="led-num text-4xl font-bold text-center my-1">${mm}:${ss}</div>
+            <div class="flex gap-1.5 mb-2">
+              <button onclick="setPomoPreset(25,5)" class="btn-glass flex-1 py-0.5 text-[10px]">25/5</button>
+              <button onclick="setPomoPreset(50,10)" class="btn-glass flex-1 py-0.5 text-[10px]">50/10</button>
+              <button onclick="setPomoPreset(15,3)" class="btn-glass flex-1 py-0.5 text-[10px]">15/3</button>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="togglePomo()" class="btn-accent flex-1 py-1.5 text-xs">${pomoTimer.running ? 'Пауза' : 'Старт'}</button>
+              <button onclick="resetPomo()" class="btn-glass px-3 py-1.5 text-xs">Сброс</button>
+            </div>
+          </div>`;
+      }
+
+      // 19. Sleep
+      if (id === 'sleep') {
+        const dur = calcSleepDuration(state.sleep.bed, state.sleep.wake);
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="sleep">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold">😴 Сон и энергия</span>
+              ${dragHandle}
+            </div>
+            <div class="grid grid-cols-2 gap-2 mb-2">
+              <label class="text-[10px] text-white/55">Лёг<input type="time" value="${state.sleep.bed}" onchange="state.sleep.bed=this.value;saveState();renderToday()" class="glass-input w-full mt-0.5 px-2 py-1 text-xs" /></label>
+              <label class="text-[10px] text-white/55">Встал<input type="time" value="${state.sleep.wake}" onchange="state.sleep.wake=this.value;saveState();renderToday()" class="glass-input w-full mt-0.5 px-2 py-1 text-xs" /></label>
+            </div>
+            <div class="text-center my-1">
+              <span class="led-num text-2xl font-bold">${dur}</span>
+              <div class="flex justify-center gap-1 mt-1">
+                ${[1,2,3,4,5].map(s => `<button onclick="state.sleep.quality=${s};saveState();renderToday()" class="text-sm ${s<=state.sleep.quality?'text-amber-300':'text-white/20'}">★</button>`).join('')}
+              </div>
+            </div>
+            <label class="text-[11px] text-white/65 flex items-center gap-2 mt-1">
+              <span>Энергия: <b>${state.sleep.energy}/10</b></span>
+              <input type="range" min="0" max="10" value="${state.sleep.energy}" oninput="state.sleep.energy=+this.value;saveState();this.previousElementSibling.innerHTML='Энергия: <b>'+this.value+'/10</b>'" class="flex-1" />
+            </label>
+          </div>`;
+      }
+
+      // 20. Workout
+      if (id === 'workout') {
+        const types = ['Зал', 'Кардио', 'Дома', 'Растяжка', 'Отдых'];
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="workout">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-sm font-bold">🏋️ Тренировки</span>
+              <div class="flex items-center gap-1"><span class="text-[11px] text-white/60">${state.workout.weeklyCount}/нед</span>${dragHandle}</div>
+            </div>
+            <div class="flex flex-wrap gap-1 my-1">
+              ${types.map(t => `<button onclick="state.workout.type='${t}';saveState();renderToday()" class="px-2 py-1 rounded-lg text-[11px] font-semibold transition ${state.workout.type===t?'bg-white/25 text-white':'bg-white/5 text-white/55'}">${t}</button>`).join('')}
+            </div>
+            <div class="flex gap-2 mt-1">
+              <input type="number" value="${state.workout.duration}" onchange="state.workout.duration=+this.value;saveState()" class="glass-input w-16 px-2 py-1 text-xs" placeholder="мин" />
+              <input value="${escapeHtml(state.workout.note)}" onchange="state.workout.note=this.value;saveState()" class="glass-input flex-1 px-2 py-1 text-xs" placeholder="Заметка..." />
+            </div>
+            <button onclick="state.workout.weeklyCount++;saveState();showToast('Тренировка записана!');renderToday()" class="btn-glass w-full py-1.5 mt-2 text-xs font-semibold">+ Засчитать тренировку</button>
+          </div>`;
+      }
+
+      // 21. Nutrition
+      if (id === 'nutrition') {
+        const totals = state.nutrition.meals.reduce((a, m) => ({ kcal: a.kcal+m.kcal, p: a.p+m.p, f: a.f+m.f, c: a.c+m.c }), {kcal:0,p:0,f:0,c:0});
+        const g = state.nutrition.goal;
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="nutrition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold">🥗 Питание и БЖУ</span>
+              <div class="flex items-center gap-1"><span class="text-xs font-mono">${totals.kcal} / ${g.kcal} ккал</span>${dragHandle}</div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mb-2 text-[11px]">
+              <div><div class="flex justify-between"><span>Б</span><span>${totals.p}/${g.p}</span></div><div class="h-1.5 bg-white/10 rounded-full overflow-hidden mt-0.5"><div class="h-full bg-sky-400" style="width:${Math.min(100,(totals.p/g.p)*100)}%"></div></div></div>
+              <div><div class="flex justify-between"><span>Ж</span><span>${totals.f}/${g.f}</span></div><div class="h-1.5 bg-white/10 rounded-full overflow-hidden mt-0.5"><div class="h-full bg-amber-400" style="width:${Math.min(100,(totals.f/g.f)*100)}%"></div></div></div>
+              <div><div class="flex justify-between"><span>У</span><span>${totals.c}/${g.c}</span></div><div class="h-1.5 bg-white/10 rounded-full overflow-hidden mt-0.5"><div class="h-full bg-pink-400" style="width:${Math.min(100,(totals.c/g.c)*100)}%"></div></div></div>
+            </div>
+            <div class="space-y-1 max-h-28 overflow-y-auto pr-1 mb-2">
+              ${state.nutrition.meals.map(m => `
+                <div class="flex items-center justify-between text-xs p-1.5 rounded-lg bg-white/5">
+                  <span class="truncate">${escapeHtml(m.name)}</span>
+                  <div class="flex items-center gap-2 shrink-0 text-[11px] text-white/65">
+                    <span>${m.kcal} ккал</span>
+                    <button onclick="deleteMeal('${m.id}')" class="hover:text-rose-400">✕</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <button onclick="openAddMealModal()" class="btn-glass w-full py-1.5 text-xs font-semibold">+ Добавить приём пищи</button>
+          </div>`;
+      }
+
+      // 22. Finance
+      if (id === 'finance') {
+        const exp = state.finance.tx.filter(t => t.type==='expense').reduce((s,t)=>s+t.amount,0);
+        const inc = state.finance.tx.filter(t => t.type==='income').reduce((s,t)=>s+t.amount,0);
+        const pct = Math.min(100, (exp / Math.max(1, state.finance.budget)) * 100);
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="finance">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold">💳 Финансы и расходы</span>
+              ${dragHandle}
+            </div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span>Расходы: <b class="text-rose-300">${exp} ${state.currency}</b></span>
+              <span>Доходы: <b class="text-emerald-300">${inc} ${state.currency}</b></span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden mb-2"><div class="h-full rounded-full" style="width:${pct}%; background: var(--week-grad);"></div></div>
+            <div class="space-y-1 max-h-28 overflow-y-auto pr-1 mb-2">
+              ${state.finance.tx.slice(0,5).map(t => `
+                <div class="flex items-center justify-between text-xs p-1.5 rounded-lg bg-white/5">
+                  <span class="truncate">${escapeHtml(t.category)} <span class="text-white/45">${escapeHtml(t.note||'')}</span></span>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="${t.type==='expense'?'text-rose-300':'text-emerald-300'} font-mono">${t.type==='expense'?'-':'+'}${t.amount}${state.currency}</span>
+                    <button onclick="deleteTx('${t.id}')" class="text-white/35 hover:text-rose-400">✕</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <button onclick="openAddTxModal()" class="btn-glass w-full py-1.5 text-xs font-semibold">+ Расход / Доход</button>
+          </div>`;
+      }
+
+      // 23. Schedule
+      if (id === 'schedule') {
+        const sorted = [...state.schedule].sort((a,b) => a.time.localeCompare(b.time));
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="schedule">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold">🕒 Расписание дня</span>
+              <div class="flex items-center gap-1">
+                <button onclick="openAddEventModal()" class="btn-glass px-2 py-0.5 text-xs">+ Блок</button>
+                ${dragHandle}
+              </div>
+            </div>
+            <div class="space-y-2 max-h-40 overflow-y-auto pr-1">
+              ${sorted.map(ev => `
+                <div class="flex items-center gap-3 p-2 rounded-xl bg-white/5">
+                  <span class="font-mono text-xs text-white/75 w-11 shrink-0">${ev.time}</span>
+                  <span class="w-1.5 h-6 rounded-full shrink-0" style="background:${ev.color}"></span>
+                  <span class="text-xs flex-1 truncate">${escapeHtml(ev.title)}</span>
+                  <button onclick="deleteEvent('${ev.id}')" class="text-white/30 hover:text-rose-400 text-xs">✕</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+      }
+
+      // 24. Deadlines
+      if (id === 'deadlines') {
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="deadlines">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold">⏳ Дедлайны</span>
+              ${dragHandle}
+            </div>
+            <div class="space-y-1.5 max-h-32 overflow-y-auto pr-1">
+              ${state.deadlines.map(d => {
+                const days = Math.ceil((new Date(d.date) - new Date()) / 86400000);
+                return `
+                  <div class="flex items-center justify-between p-1.5 rounded-xl bg-white/5 text-xs">
+                    <span class="truncate pr-1">${escapeHtml(d.title)}</span>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-white/10">${days >= 0 ? days+'д' : 'прошло'}</span>
+                      <button onclick="deleteDeadline('${d.id}')" class="text-white/30 hover:text-rose-400">✕</button>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+            <button onclick="openAddDeadlineModal()" class="btn-glass w-full py-1.5 mt-2 text-xs font-semibold">+ Дата</button>
+          </div>`;
+      }
+
+      // 25. Clean Days
+      if (id === 'clean') {
+        return `
+          <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="clean">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold">🌿 Чистые дни</span>
+              ${dragHandle}
+            </div>
+            <div class="space-y-2 max-h-32 overflow-y-auto pr-1">
+              ${state.clean.map(c => {
+                const days = Math.max(0, Math.floor((new Date() - new Date(c.startDate)) / 86400000));
+                return `
+                  <div class="p-2 rounded-xl bg-white/5 flex items-center justify-between">
+                    <div>
+                      <div class="text-xs font-semibold">${escapeHtml(c.title)}</div>
+                      <div class="led-num text-xl font-bold text-emerald-300">${days} д.</div>
+                    </div>
+                    <button onclick="resetClean('${c.id}')" class="text-[10px] px-2 py-1 rounded bg-white/10 hover:bg-rose-500/30 text-white/75">Сброс</button>
+                  </div>`;
+              }).join('')}
+            </div>
+            <button onclick="openAddCleanModal()" class="btn-glass w-full py-1.5 mt-2 text-xs font-semibold">+ Трекер</button>
+          </div>`;
+      }
+
+      return '';
+    }
+
+    function calcSleepDuration(bed, wake) {
+      const [bh, bm] = bed.split(':').map(Number);
+      const [wh, wm] = wake.split(':').map(Number);
+      let mins = (wh * 60 + wm) - (bh * 60 + bm);
+      if (mins < 0) mins += 1440;
+      return `${Math.floor(mins/60)}ч ${mins%60}м`;
+    }
+
+    /* =========================================================================
+       TAB VIEWS (7 SECTIONS)
+       ========================================================================= */
+    function renderToday() {
+      const c = document.getElementById('view-container');
+      const cardsHtml = state.widgetOrder.map(id => renderWidget(id)).join('');
+      c.innerHTML = `<div class="bento-grid">${cardsHtml}</div>`;
+      attachDragAndDrop();
+    }
+
+    function renderWeek() {
+      const c = document.getElementById('view-container');
+      const maxSteps = Math.max(...state.weeklyData.map(d => d.steps), 10000);
+      const pts = state.weeklyData.map((d, i) => {
+        const x = 40 + i * 95;
+        const y = 160 - (d.steps / maxSteps) * 130;
+        return `${x},${y}`;
+      }).join(' ');
+      const circles = state.weeklyData.map((d, i) => {
+        const x = 40 + i * 95;
+        const y = 160 - (d.steps / maxSteps) * 130;
+        return `<circle cx="${x}" cy="${y}" r="5" fill="var(--accent-2)" /><text x="${x}" y="182" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="11">${d.day}</text>`;
+      }).join('');
+
+      c.innerHTML = `
+        <div class="space-y-5">
+          <div class="glass-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h2 class="text-lg font-bold">Аналитика недели</h2>
+              <span class="text-xs px-3 py-1 rounded-full bg-white/10 font-semibold">Выполнено: ${calcWeekCompletionPct()}%</span>
+            </div>
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 660 195" class="w-full min-w-[520px] h-48">
+                <line x1="25" y1="30" x2="640" y2="30" stroke="rgba(255,255,255,0.08)" />
+                <line x1="25" y1="95" x2="640" y2="95" stroke="rgba(255,255,255,0.08)" />
+                <line x1="25" y1="160" x2="640" y2="160" stroke="rgba(255,255,255,0.12)" />
+                <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                ${circles}
+              </svg>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2 mt-4">
+              ${state.weeklyData.map(d => `
+                <div class="p-2.5 rounded-2xl bg-white/5 border border-white/10 text-center">
+                  <div class="text-xs font-bold mb-1">${d.day}</div>
+                  <div class="text-[11px] text-sky-300">👟 ${d.steps}</div>
+                  <div class="text-[11px] text-cyan-300">💧 ${d.water}</div>
+                  <div class="text-[11px] text-pink-300">📖 ${d.reading}</div>
+                  <div class="text-[11px] text-violet-300">😴 ${d.sleep}ч</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="glass-card p-5">
+            <h3 class="text-base font-bold mb-3">✦ Рефлексия: Как прошла неделя?</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <label class="text-xs text-white/70">Главные победы<textarea onchange="state.weekReflection.wins=this.value;saveState()" class="glass-input w-full mt-1 p-2.5 h-24">${escapeHtml(state.weekReflection.wins)}</textarea></label>
+              <label class="text-xs text-white/70">Что улучшить<textarea onchange="state.weekReflection.improve=this.value;saveState()" class="glass-input w-full mt-1 p-2.5 h-24">${escapeHtml(state.weekReflection.improve)}</textarea></label>
+              <label class="text-xs text-white/70">Фокус на следующую<textarea onchange="state.weekReflection.nextFocus=this.value;saveState()" class="glass-input w-full mt-1 p-2.5 h-24">${escapeHtml(state.weekReflection.nextFocus)}</textarea></label>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderJournal() {
+      const c = document.getElementById('view-container');
+      c.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <form onsubmit="saveJournalEntry(event)" class="lg:col-span-5 glass-card p-5 space-y-3 h-fit">
+            <h2 class="text-lg font-bold">Новая запись в дневнике</h2>
+            <div class="flex gap-2">
+              <input name="date" type="date" value="${new Date().toISOString().slice(0,10)}" class="glass-input px-3 py-2 text-xs flex-1" required />
+              <select name="mood" class="glass-input px-3 py-2 text-xs bg-slate-900">
+                <option>Ясно</option><option selected>Лёгкие облака</option><option>Облачно</option><option>Дождь</option><option>Шторм</option>
+              </select>
+            </div>
+            <textarea name="intention" placeholder="Утреннее намерение..." class="glass-input w-full p-2.5 text-xs h-16"></textarea>
+            <textarea name="review" placeholder="Вечерний обзор дня..." class="glass-input w-full p-2.5 text-xs h-16"></textarea>
+            <textarea name="gratitude" placeholder="За что я благодарен..." class="glass-input w-full p-2.5 text-xs h-14"></textarea>
+            <textarea name="lesson" placeholder="Урок / инсайт дня..." class="glass-input w-full p-2.5 text-xs h-14"></textarea>
+            <button class="btn-accent w-full py-2.5 text-sm">Сохранить запись</button>
+          </form>
+          <div class="lg:col-span-7 space-y-3">
+            <h3 class="text-base font-bold">Сохранённые записи (${state.journal.length})</h3>
+            ${state.journal.map(j => `
+              <div class="glass-card p-4 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm">${j.date} · <span class="text-white/65 font-normal">${escapeHtml(j.mood)}</span></span>
+                  <button onclick="deleteJournal('${j.id}')" class="text-xs text-white/40 hover:text-rose-400">Удалить</button>
+                </div>
+                ${j.intention ? `<p class="text-xs"><b class="text-white/60">Намерение:</b> ${escapeHtml(j.intention)}</p>` : ''}
+                ${j.review ? `<p class="text-xs"><b class="text-white/60">Обзор:</b> ${escapeHtml(j.review)}</p>` : ''}
+                ${j.gratitude ? `<p class="text-xs"><b class="text-white/60">Благодарность:</b> ${escapeHtml(j.gratitude)}</p>` : ''}
+                ${j.lesson ? `<p class="text-xs"><b class="text-white/60">Инсайт:</b> ${escapeHtml(j.lesson)}</p>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderChat() {
+      const c = document.getElementById('view-container');
+      c.innerHTML = `
+        <div class="glass-card max-w-3xl mx-auto flex flex-col h-[72vh] overflow-hidden">
+          <div class="p-4 border-b border-white/10 flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold">Локальный ассистент Plandy</h2>
+              <p class="text-xs text-white/55">Анализирует твои живые данные и выполняет команды</p>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/25">Онлайн</span>
+          </div>
+          <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3">
+            ${state.chat.map(m => `
+              <div class="flex ${m.role==='user'?'justify-end':'justify-start'}">
+                <div class="max-w-[82%] px-4 py-2.5 rounded-2xl text-xs md:text-sm leading-relaxed ${m.role==='user'?'bg-purple-500/40 border border-purple-400/35':'bg-white/10 border border-white/10'}">${escapeHtml(m.text)}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="px-4 py-2 flex flex-wrap gap-1.5 border-t border-white/10">
+            ${['Итоги дня', 'Что закрыть сейчас?', 'Идея челленджа', 'Совет на вечер'].map(q => `<button onclick="sendChat('${q}')" class="btn-glass px-3 py-1 text-xs">${q}</button>`).join('')}
+          </div>
+          <form onsubmit="handleChatSubmit(event)" class="p-3 border-t border-white/10 flex gap-2">
+            <input id="chat-input" placeholder="Спроси или введи команду: /вода +1, /шаги +1000, /задача тест..." class="glass-input flex-1 px-3.5 py-2.5 text-sm" />
+            <button class="btn-accent px-5 py-2.5 text-sm">Отправить</button>
+          </form>
+        </div>`;
+      const box = document.getElementById('chat-messages');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    function renderIdeas() {
+      const c = document.getElementById('view-container');
+      const sorted = [...state.ideas].sort((a,b) => Number(b.pinned) - Number(a.pinned));
+      c.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold">Идеи и заметки</h2>
+            <button onclick="openAddIdeaModal()" class="btn-accent px-4 py-2 text-xs">+ Новая идея</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${sorted.map(i => `
+              <div class="glass-card p-4 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="flex items-center gap-1.5 text-[11px] font-semibold"><span class="w-2.5 h-2.5 rounded-full" style="background:${i.color}"></span>${escapeHtml(i.tag)}</span>
+                    <div class="flex items-center gap-1">
+                      <button onclick="togglePinIdea('${i.id}')" class="text-xs px-1.5 py-0.5 rounded hover:bg-white/10 ${i.pinned?'text-amber-300':'text-white/40'}">📌</button>
+                      <button onclick="deleteIdea('${i.id}')" class="text-xs text-white/35 hover:text-rose-400 px-1">✕</button>
+                    </div>
+                  </div>
+                  <h3 class="font-bold text-sm mb-1">${escapeHtml(i.title)}</h3>
+                  <p class="text-xs text-white/75 leading-relaxed">${escapeHtml(i.text)}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderGoals() {
+      const c = document.getElementById('view-container');
+      c.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold">Цели 2027</h2>
+            <button onclick="openAddGoalModal()" class="btn-accent px-4 py-2 text-xs">+ Добавить цель</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${state.goals.map(g => {
+              const done = g.steps.filter(s => s.done).length;
+              const pct = g.steps.length ? Math.round((done / g.steps.length) * 100) : 0;
+              return `
+                <div class="glass-card p-5 space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/10 text-white/75">${escapeHtml(g.category)}</span>
+                      <h3 class="font-bold text-base mt-1.5">${escapeHtml(g.title)}</h3>
+                      <div class="text-xs text-white/50">Дедлайн: ${g.deadline}</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="led-num text-2xl font-bold">${pct}%</span>
+                      <button onclick="deleteGoal('${g.id}')" class="text-white/35 hover:text-rose-400 text-xs">✕</button>
+                    </div>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%; background: var(--week-grad);"></div></div>
+                  <div class="space-y-1.5 pt-1">
+                    ${g.steps.map(s => `
+                      <label class="flex items-center gap-2 text-xs cursor-pointer p-1.5 rounded-lg bg-white/5">
+                        <input type="checkbox" ${s.done?'checked':''} onchange="toggleGoalStep('${g.id}','${s.id}')" class="accent-purple-400" />
+                        <span class="${s.done?'line-through text-white/45':''}">${escapeHtml(s.text)}</span>
+                      </label>
+                    `).join('')}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderProfile() {
+      const c = document.getElementById('view-container');
+      const stars = calcStars();
+      const level = Math.floor(stars / 250) + 1;
+      c.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 glass-card p-5 space-y-4">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">✨</div>
+              <div>
+                <h2 class="text-xl font-bold">Профиль Plandy</h2>
+                <div class="text-xs text-white/65">Уровень ${level} · ${stars} XP · Серия ${state.streak.current} дн.</div>
+              </div>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-white/10">
+              <div class="text-xs font-semibold text-white/70">Валюта</div>
+              <div class="flex gap-2">
+                ${['€','$','₽'].map(cur => `<button onclick="state.currency='${cur}';saveState();renderProfile()" class="px-4 py-1.5 rounded-xl text-sm font-bold border ${state.currency===cur?'bg-white/20 border-white/40':'bg-white/5 border-white/10'}">${cur}</button>`).join('')}
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-white/10">
+              <span class="text-sm font-semibold">Эффект снега ❄️</span>
+              <button onclick="state.snow=!state.snow;saveState();renderProfile()" class="btn-glass px-4 py-1.5 text-xs font-bold">${state.snow ? 'Включён' : 'Выключен'}</button>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-white/10">
+              <div class="text-xs font-semibold text-white/70">Шрифт чисел</div>
+              <div class="grid grid-cols-2 gap-2">
+                ${NUM_FONTS.map(f => `
+                  <button onclick="applyNumFont('${f.id}');renderProfile()" class="p-2 rounded-xl text-left border transition ${state.numFont===f.id?'bg-white/20 border-white/40':'bg-white/5 border-white/10 hover:bg-white/10'}">
+                    <div class="text-[11px] text-white/65 truncate">${f.label}</div>
+                    <div class="text-base font-bold mt-0.5 tabular-nums" style="font-family:${f.family};letter-spacing:${f.spacing}">7 200</div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-white/10">
+              <div class="text-xs font-semibold text-white/70">Резервная копия (JSON)</div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="exportBackup()" class="btn-glass px-3.5 py-2 text-xs font-semibold">⬇ Экспорт JSON</button>
+                <label class="btn-glass px-3.5 py-2 text-xs font-semibold cursor-pointer">⬆ Импорт JSON<input type="file" accept=".json" onchange="importBackup(event)" class="hidden" /></label>
+                <button onclick="resetAllData()" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-rose-500/20 border border-rose-400/35 text-rose-200 hover:bg-rose-500/30">Сбросить всё</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 glass-card p-5">
+            <h3 class="text-base font-bold mb-3">Галерея медалей</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              ${MEDALS_DEF.map(m => {
+                const ok = m.check(state);
+                return `<div class="p-3 rounded-2xl border flex items-center gap-3 ${ok?'bg-white/15 border-amber-300/40':'bg-white/5 border-white/10 opacity-45'}"><span class="text-2xl">${m.icon}</span><div class="text-xs font-bold">${m.title}</div></div>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderApp() {
+      renderNav();
+      if (state.activeTab === 'today') renderToday();
+      else if (state.activeTab === 'week') renderWeek();
+      else if (state.activeTab === 'journal') renderJournal();
+      else if (state.activeTab === 'chat') renderChat();
+      else if (state.activeTab === 'ideas') renderIdeas();
+      else if (state.activeTab === 'goals') renderGoals();
+      else if (state.activeTab === 'profile') renderProfile();
+    }
+
+    /* =========================================================================
+       WIDGET ACTIONS
+       ========================================================================= */
+    function changeWater(delta) {
+      const prev = state.water.current;
+      state.water.current = Math.max(0, state.water.current + delta);
+      if (prev < state.water.goal && state.water.current >= state.water.goal) showToast('Кольцо воды закрыто! 💧');
+      saveState(); renderToday();
+    }
+    function openWaterSettings() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-3">Настройки воды</h3>
+        <div class="space-y-3">
+          <label class="block text-xs text-white/70">Цель (стаканов)<input id="wg-input" type="number" value="${state.water.goal}" class="glass-input w-full mt-1 px-3 py-2 text-sm"/></label>
+          <label class="block text-xs text-white/70">Объём стакана (мл)<input id="wml-input" type="number" value="${state.water.mlPerGlass}" class="glass-input w-full mt-1 px-3 py-2 text-sm"/></label>
+          <button onclick="state.water.goal=Math.max(1,+document.getElementById('wg-input').value);state.water.mlPerGlass=Math.max(50,+document.getElementById('wml-input').value);saveState();closeModal();renderToday()" class="btn-accent w-full py-2 text-sm">Сохранить</button>
+        </div>`);
+    }
+    function toggleVitamin(id) {
+      const v = state.vitamins.find(x => x.id === id);
+      if (v) v.done = !v.done;
+      saveState(); renderToday();
+    }
+    function deleteVitamin(id) {
+      state.vitamins = state.vitamins.filter(x => x.id !== id);
+      saveState(); renderToday();
+    }
+    function openAddVitamin() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-3">Добавить витамин</h3>
+        <div class="space-y-3">
+          <input id="vn-name" placeholder="Название (например, Омега-3)" class="glass-input w-full px-3 py-2 text-sm" />
+          <input id="vn-time" placeholder="Когда принимать" class="glass-input w-full px-3 py-2 text-sm" />
+          <button onclick="const n=document.getElementById('vn-name').value.trim();if(n){state.vitamins.push({id:'v'+Date.now(),name:n,time:document.getElementById('vn-time').value||'Днём',done:false});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Добавить</button>
+        </div>`);
+    }
+    function openWeekReflection() {
+      state.activeTab = 'week'; saveState(); renderApp();
+    }
+    function incrementStreak() {
+      state.streak.current++;
+      if (state.streak.current > state.streak.best) state.streak.best = state.streak.current;
+      showToast(`Серия обновлена: ${state.streak.current} дн.!`);
+      saveState(); renderToday();
+    }
+    function setMood(lvl) { state.mood.level = lvl; saveState(); renderToday(); }
+    function addSteps(d) {
+      const prev = state.steps.current;
+      state.steps.current = Math.max(0, state.steps.current + d);
+      if (prev < state.steps.goal && state.steps.current >= state.steps.goal) showToast('Цель по шагам достигнута! 👟');
+      saveState(); renderToday();
+    }
+    function editStepsModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-3">Шаги за сегодня</h3>
+        <div class="space-y-3">
+          <label class="block text-xs text-white/70">Текущие шаги<input id="st-cur" type="number" value="${state.steps.current}" class="glass-input w-full mt-1 px-3 py-2 text-sm"/></label>
+          <label class="block text-xs text-white/70">Цель<input id="st-goal" type="number" value="${state.steps.goal}" class="glass-input w-full mt-1 px-3 py-2 text-sm"/></label>
+          <button onclick="state.steps.current=Math.max(0,+document.getElementById('st-cur').value);state.steps.goal=Math.max(100,+document.getElementById('st-goal').value);saveState();closeModal();renderToday()" class="btn-accent w-full py-2 text-sm">Сохранить</button>
+        </div>`);
+    }
+    function addReading(d) {
+      state.reading.pages = Math.max(0, state.reading.pages + d);
+      saveState(); renderToday();
+    }
+    function editReadingModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-3">Настройки чтения</h3>
+        <div class="space-y-3">
+          <input id="rd-book" value="${escapeHtml(state.reading.book)}" class="glass-input w-full px-3 py-2 text-sm" placeholder="Название книги" />
+          <input id="rd-goal" type="number" value="${state.reading.goal}" class="glass-input w-full px-3 py-2 text-sm" placeholder="Цель страниц" />
+          <button onclick="state.reading.book=document.getElementById('rd-book').value;state.reading.goal=Math.max(1,+document.getElementById('rd-goal').value);saveState();closeModal();renderToday()" class="btn-accent w-full py-2 text-sm">Сохранить</button>
+        </div>`);
+    }
+    function toggleChallengeDay(i) {
+      const idx = state.challenge.completed.indexOf(i);
+      if (idx >= 0) state.challenge.completed.splice(idx, 1);
+      else state.challenge.completed.push(i);
+      saveState(); renderToday();
+    }
+    function openChallengeCatalog() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-3">Выбрать челлендж</h3>
+        <div class="space-y-2">
+          ${CHALLENGE_CATALOG.map(ch => `
+            <button onclick="state.challenge={title:'${ch.title}',days:${ch.days},completed:[]};saveState();closeModal();renderToday();showToast('Челлендж запущен!')" class="w-full text-left p-3 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/10 transition">
+              <div class="font-bold text-sm">${ch.title} <span class="text-xs text-white/50 font-normal">${ch.days} дн.</span></div>
+              <div class="text-xs text-white/60">${ch.desc}</div>
+            </button>
+          `).join('')}
+        </div>`);
+    }
+    function openBalanceModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-3">Колесо баланса</h3>
+        <div class="space-y-2.5">
+          ${state.balance.map((b,i) => `
+            <label class="block text-xs">
+              <div class="flex justify-between mb-1"><span>${b.label}</span><b id="bal-v-${i}">${b.value}/10</b></div>
+              <input type="range" min="0" max="10" value="${b.value}" oninput="state.balance[${i}].value=+this.value;document.getElementById('bal-v-${i}').textContent=this.value+'/10';saveState();renderToday()" class="w-full" />
+            </label>
+          `).join('')}
+          <button onclick="closeModal()" class="btn-accent w-full py-2 text-sm mt-2">Готово</button>
+        </div>`);
+    }
+
+    /* Stretch Timer */
+    function setStretchPreset(min) {
+      clearInterval(stretchTimer.interval);
+      stretchTimer.running = false;
+      stretchTimer.total = min * 60;
+      stretchTimer.sec = min * 60;
+      renderToday();
+    }
+    function toggleStretchTimer() {
+      if (stretchTimer.running) {
+        clearInterval(stretchTimer.interval);
+        stretchTimer.running = false;
+      } else {
+        stretchTimer.running = true;
+        stretchTimer.interval = setInterval(() => {
+          stretchTimer.sec--;
+          const el = document.getElementById('stretch-display');
+          if (el) el.textContent = `${String(Math.floor(stretchTimer.sec/60)).padStart(2,'0')}:${String(stretchTimer.sec%60).padStart(2,'0')}`;
+          if (stretchTimer.sec <= 0) {
+            clearInterval(stretchTimer.interval);
+            stretchTimer.running = false;
+            stretchTimer.sec = stretchTimer.total;
+            playChime();
+            showToast('Таймер растяжки завершён! 🤸');
+            renderToday();
+          }
+        }, 1000);
+      }
+      renderToday();
+    }
+    function resetStretchTimer() {
+      clearInterval(stretchTimer.interval);
+      stretchTimer.running = false;
+      stretchTimer.sec = stretchTimer.total;
+      renderToday();
+    }
+
+    /* Pomodoro Timer */
+    function setPomoPreset(w, b) {
+      clearInterval(pomoTimer.interval);
+      pomoTimer.running = false;
+      state.pomodoro.workMin = w; state.pomodoro.breakMin = b;
+      pomoTimer.total = w * 60; pomoTimer.sec = w * 60;
+      saveState(); renderToday();
+    }
+    function togglePomo() {
+      if (pomoTimer.running) {
+        clearInterval(pomoTimer.interval);
+        pomoTimer.running = false;
+      } else {
+        pomoTimer.running = true;
+        pomoTimer.interval = setInterval(() => {
+          pomoTimer.sec--;
+          const el = document.getElementById('pomo-display');
+          if (el) el.textContent = `${String(Math.floor(pomoTimer.sec/60)).padStart(2,'0')}:${String(pomoTimer.sec%60).padStart(2,'0')}`;
+          if (pomoTimer.sec <= 0) {
+            clearInterval(pomoTimer.interval);
+            pomoTimer.running = false;
+            state.pomodoro.sessionsToday++;
+            pomoTimer.sec = state.pomodoro.workMin * 60;
+            playChime();
+            showToast('Фокус-сессия завершена! +25 XP 🍅');
+            saveState(); renderToday();
+          }
+        }, 1000);
+      }
+      renderToday();
+    }
+    function resetPomo() {
+      clearInterval(pomoTimer.interval);
+      pomoTimer.running = false;
+      pomoTimer.sec = state.pomodoro.workMin * 60;
+      renderToday();
+    }
+
+    /* To-Do, Habits, Nutrition, Finance, Schedule, Deadlines, Clean */
+    function addTodoForm(e) {
+      e.preventDefault();
+      const inp = document.getElementById('todo-input');
+      const prio = document.getElementById('todo-prio').value;
+      if (!inp.value.trim()) return;
+      state.todos.unshift({ id: 't'+Date.now(), text: inp.value.trim(), priority: prio, tag: '#день', done: false });
+      saveState(); renderToday();
+    }
+    function toggleTodo(id) {
+      const t = state.todos.find(x => x.id === id);
+      if (t) t.done = !t.done;
+      saveState(); renderToday();
+    }
+    function deleteTodo(id) { state.todos = state.todos.filter(x => x.id !== id); saveState(); renderToday(); }
+
+    function toggleHabit(id, di) {
+      const h = state.habits.find(x => x.id === id);
+      if (h) h.days[di] = !h.days[di];
+      saveState(); renderToday();
+    }
+    function deleteHabit(id) { state.habits = state.habits.filter(x => x.id !== id); saveState(); renderToday(); }
+    function openAddHabit() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-3">Новая привычка</h3>
+        <input id="hab-name" placeholder="Например: Медитация" class="glass-input w-full px-3 py-2 text-sm mb-3" />
+        <button onclick="const n=document.getElementById('hab-name').value.trim();if(n){state.habits.push({id:'h'+Date.now(),name:n,days:[false,false,false,false,false,false,false]});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Добавить</button>`);
+    }
+
+    function openAddMealModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-3">Добавить приём пищи</h3>
+        <div class="space-y-2.5">
+          <input id="ml-name" placeholder="Название блюда" class="glass-input w-full px-3 py-2 text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="ml-kcal" type="number" placeholder="Ккал" class="glass-input px-3 py-2 text-sm" />
+            <input id="ml-p" type="number" placeholder="Белки (г)" class="glass-input px-3 py-2 text-sm" />
+            <input id="ml-f" type="number" placeholder="Жиры (г)" class="glass-input px-3 py-2 text-sm" />
+            <input id="ml-c" type="number" placeholder="Углеводы (г)" class="glass-input px-3 py-2 text-sm" />
+          </div>
+          <button onclick="const n=document.getElementById('ml-name').value.trim();if(n){state.nutrition.meals.push({id:'m'+Date.now(),name:n,kcal:+document.getElementById('ml-kcal').value||0,p:+document.getElementById('ml-p').value||0,f:+document.getElementById('ml-f').value||0,c:+document.getElementById('ml-c').value||0});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Добавить</button>
+        </div>`);
+    }
+    function deleteMeal(id) { state.nutrition.meals = state.nutrition.meals.filter(m => m.id !== id); saveState(); renderToday(); }
+
+    function openAddTxModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-3">Новая операция</h3>
+        <div class="space-y-2.5">
+          <select id="tx-type" class="glass-input w-full px-3 py-2 text-sm bg-slate-900"><option value="expense">Расход</option><option value="income">Доход</option></select>
+          <input id="tx-amt" type="number" placeholder="Сумма (${state.currency})" class="glass-input w-full px-3 py-2 text-sm" />
+          <input id="tx-cat" placeholder="Категория (Еда, Транспорт...)" class="glass-input w-full px-3 py-2 text-sm" />
+          <input id="tx-note" placeholder="Комментарий" class="glass-input w-full px-3 py-2 text-sm" />
+          <button onclick="const a=+document.getElementById('tx-amt').value;if(a>0){state.finance.tx.unshift({id:'f'+Date.now(),type:document.getElementById('tx-type').value,amount:a,category:document.getElementById('tx-cat').value||'Другое',note:document.getElementById('tx-note').value});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Сохранить</button>
+        </div>`);
+    }
+    function deleteTx(id) { state.finance.tx = state.finance.tx.filter(t => t.id !== id); saveState(); renderToday(); }
+
+    function openAddEventModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-3">Добавить в расписание</h3>
+        <div class="space-y-2.5">
+          <input id="ev-time" type="time" value="14:00" class="glass-input w-full px-3 py-2 text-sm" />
+          <input id="ev-title" placeholder="Событие" class="glass-input w-full px-3 py-2 text-sm" />
+          <button onclick="const t=document.getElementById('ev-title').value.trim();if(t){state.schedule.push({id:'s'+Date.now(),time:document.getElementById('ev-time').value,title:t,color:'#a78bfa'});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Добавить</button>
+        </div>`);
+    }
+    function deleteEvent(id) { state.schedule = state.schedule.filter(s => s.id !== id); saveState(); renderToday(); }
+
+    function openAddDeadlineModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-3">Новый дедлайн</h3>
+        <div class="space-y-2.5">
+          <input id="dl-title" placeholder="Название события" class="glass-input w-full px-3 py-2 text-sm" />
+          <input id="dl-date" type="date" value="2027-03-01" class="glass-input w-full px-3 py-2 text-sm" />
+          <button onclick="const t=document.getElementById('dl-title').value.trim();if(t){state.deadlines.push({id:'d'+Date.now(),title:t,date:document.getElementById('dl-date').value});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Добавить</button>
+        </div>`);
+    }
+    function deleteDeadline(id) { state.deadlines = state.deadlines.filter(d => d.id !== id); saveState(); renderToday(); }
+
+    function openAddCleanModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-3">Новый счётчик чистых дней</h3>
+        <input id="cl-title" placeholder="Например: Без соцсетей" class="glass-input w-full px-3 py-2 text-sm mb-3" />
+        <button onclick="const t=document.getElementById('cl-title').value.trim();if(t){state.clean.push({id:'c'+Date.now(),title:t,startDate:new Date().toISOString().slice(0,10)});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Начать</button>`);
+    }
+    function resetClean(id) {
+      const c = state.clean.find(x => x.id === id);
+      if (c) c.startDate = new Date().toISOString().slice(0, 10);
+      saveState(); renderToday(); showToast('Счётчик сброшен');
+    }
+
+    /* Journal, Ideas, Goals */
+    function saveJournalEntry(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.journal.unshift({
+        id: 'j'+Date.now(), date: fd.get('date'), mood: fd.get('mood'),
+        intention: fd.get('intention'), review: fd.get('review'),
+        gratitude: fd.get('gratitude'), lesson: fd.get('lesson')
+      });
+      saveState(); renderJournal(); showToast('Запись сохранена');
+    }
+    function deleteJournal(id) { state.journal = state.journal.filter(j => j.id !== id); saveState(); renderJournal(); }
+
+    function openAddIdeaModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-3">Новая идея</h3>
+        <div class="space-y-2.5">
+          <input id="id-title" placeholder="Заголовок" class="glass-input w-full px-3 py-2 text-sm" />
+          <textarea id="id-text" placeholder="Описание..." class="glass-input w-full px-3 py-2 text-sm h-24"></textarea>
+          <select id="id-tag" class="glass-input w-full px-3 py-2 text-sm bg-slate-900"><option>#проект</option><option>#контент</option><option>#учёба</option><option>#быт</option><option>#покупки</option></select>
+          <button onclick="const t=document.getElementById('id-title').value.trim();if(t){state.ideas.unshift({id:'i'+Date.now(),title:t,text:document.getElementById('id-text').value,tag:document.getElementById('id-tag').value,color:'#a78bfa',pinned:false});saveState();closeModal();renderIdeas();}" class="btn-accent w-full py-2 text-sm">Сохранить</button>
+        </div>`);
+    }
+    function togglePinIdea(id) { const i = state.ideas.find(x => x.id === id); if (i) i.pinned = !i.pinned; saveState(); renderIdeas(); }
+    function deleteIdea(id) { state.ideas = state.ideas.filter(x => x.id !== id); saveState(); renderIdeas(); }
+
+    function openAddGoalModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-3">Новая цель 2027</h3>
+        <div class="space-y-2.5">
+          <input id="gl-title" placeholder="Название цели" class="glass-input w-full px-3 py-2 text-sm" />
+          <input id="gl-cat" placeholder="Категория (Здоровье, Карьера...)" class="glass-input w-full px-3 py-2 text-sm" />
+          <input id="gl-date" type="date" value="2027-12-31" class="glass-input w-full px-3 py-2 text-sm" />
+          <button onclick="const t=document.getElementById('gl-title').value.trim();if(t){state.goals.unshift({id:'g'+Date.now(),title:t,category:document.getElementById('gl-cat').value||'Развитие',deadline:document.getElementById('gl-date').value,steps:[{id:'gs'+Date.now(),text:'Первый шаг',done:false}]});saveState();closeModal();renderGoals();}" class="btn-accent w-full py-2 text-sm">Создать</button>
+        </div>`);
+    }
+    function toggleGoalStep(gid, sid) {
+      const g = state.goals.find(x => x.id === gid);
+      const s = g?.steps.find(x => x.id === sid);
+      if (s) s.done = !s.done;
+      saveState(); renderGoals();
+    }
+    function deleteGoal(id) { state.goals = state.goals.filter(g => g.id !== id); saveState(); renderGoals(); }
+
+    /* Local Smart Chat */
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chat-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      sendChat(txt);
+    }
+    function sendChat(txt) {
+      state.chat.push({ role: 'user', text: txt });
+      let reply = '';
+      const lower = txt.toLowerCase();
+
+      if (lower.startsWith('/вода')) {
+        const n = parseInt(txt.split(' ')[1]) || 1;
+        state.water.current = Math.max(0, state.water.current + n);
+        reply = `Готово! Обновил воду: ${state.water.current}/${state.water.goal} стаканов.`;
+      } else if (lower.startsWith('/шаги')) {
+        const n = parseInt(txt.split(' ')[1]) || 1000;
+        state.steps.current = Math.max(0, state.steps.current + n);
+        reply = `Супер! Шаги теперь: ${state.steps.current.toLocaleString('ru-RU')} / ${state.steps.goal.toLocaleString('ru-RU')}.`;
+      } else if (lower.startsWith('/чтение')) {
+        const n = parseInt(txt.split(' ')[1]) || 10;
+        state.reading.pages = Math.max(0, state.reading.pages + n);
+        reply = `Отметил чтение: ${state.reading.pages} / ${state.reading.goal} стр.`;
+      } else if (lower.startsWith('/задача ')) {
+        const t = txt.slice(8).trim();
+        state.todos.unshift({ id: 't'+Date.now(), text: t, priority: 'Средний', tag: '#чат', done: false });
+        reply = `Добавил задачу «${t}» в список на сегодня.`;
+      } else if (lower.startsWith('/расход ')) {
+        const parts = txt.split(' ');
+        const amt = parseFloat(parts[1]) || 0;
+        const cat = parts[2] || 'Другое';
+        if (amt > 0) {
+          state.finance.tx.unshift({ id: 'f'+Date.now(), type: 'expense', amount: amt, category: cat, note: '' });
+          reply = `Записал расход: -${amt}${state.currency} (${cat}).`;
+        } else reply = 'Укажи сумму, например: /расход 15 еда';
+      } else if (lower.includes('итоги')) {
+        reply = `Итоги дня: вода ${state.water.current}/${state.water.goal}, шаги ${state.steps.current}/${state.steps.goal}, чтение ${state.reading.pages}/${state.reading.goal} стр., активных задач: ${state.todos.filter(t=>!t.done).length}. Серия: ${state.streak.current} дн.!`;
+      } else if (lower.includes('что закрыть')) {
+        const next = state.todos.find(t => !t.done);
+        reply = next ? `Сейчас лучше всего закрыть задачу «${next.text}» и выпить стакан воды.` : 'Все задачи закрыты! Отличное время для чтения или растяжки.';
+      } else if (lower.includes('челлендж')) {
+        reply = 'Попробуй челлендж «Чтение каждый день» на 21 день или «10 000 шагов» на 14 дней — их можно запустить прямо в плашке Челленджи!';
+      } else if (lower.includes('совет')) {
+        reply = 'Убери экран за 40 минут до сна, выпей воды и запиши 3 благодарности в Топ-3 плашке. Это отлично восстанавливает энергию.';
+      } else {
+        reply = `Я тебя понял! Сейчас у тебя ${calcStars()} XP и ${state.streak.current} дн. серии. Можешь использовать команды: /вода +1, /шаги +1000, /чтение +10, /задача название, /расход 15 еда.`;
+      }
+      state.chat.push({ role: 'bot', text: reply });
+      saveState();
+      if (state.activeTab === 'chat') renderChat();
+      else showToast(reply);
+    }
+
+    /* Widget Manager Modal */
+    function openWidgetsManager() {
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold">Настроить плашки</h3>
+          <button onclick="closeModal()" class="text-white/50 hover:text-white">✕</button>
+        </div>
+        <div class="space-y-1.5 max-h-[60vh] overflow-y-auto pr-1">
+          ${state.widgetOrder.map((id, idx) => {
+            const m = WIDGET_META.find(w => w.id === id);
+            if (!m) return '';
+            const on = !!state.enabledWidgets[id];
+            return `
+              <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 border border-white/10">
+                <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+                  <input type="checkbox" ${on?'checked':''} onchange="state.enabledWidgets['${id}']=this.checked;saveState();renderToday()" class="accent-purple-400 w-4 h-4"/>
+                  <div class="min-w-0"><div class="text-xs font-bold truncate">${m.title}</div><div class="text-[10px] text-white/45 truncate">${m.desc}</div></div>
+                </label>
+                <div class="flex gap-1 shrink-0">
+                  <button onclick="moveWidget(${idx},-1)" class="btn-glass px-2 py-0.5 text-xs">↑</button>
+                  <button onclick="moveWidget(${idx},1)" class="btn-glass px-2 py-0.5 text-xs">↓</button>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>`);
+    }
+    function moveWidget(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= state.widgetOrder.length) return;
+      [state.widgetOrder[idx], state.widgetOrder[target]] = [state.widgetOrder[target], state.widgetOrder[idx]];
+      saveState(); openWidgetsManager(); renderToday();
+    }
+
+    /* Drag & Drop on Bento Grid */
+    let draggedId = null;
+    function attachDragAndDrop() {
+      document.querySelectorAll('.bento-card').forEach(card => {
+        card.addEventListener('dragstart', e => {
+          draggedId = card.dataset.wid;
+          card.classList.add('dragging');
+        });
+        card.addEventListener('dragend', () => {
+          card.classList.remove('dragging');
+          document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+        });
+        card.addEventListener('dragover', e => {
+          e.preventDefault();
+          card.classList.add('drag-over');
+        });
+        card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
+        card.addEventListener('drop', e => {
+          e.preventDefault();
+          card.classList.remove('drag-over');
+          const targetId = card.dataset.wid;
+          if (!draggedId || draggedId === targetId) return;
+          const from = state.widgetOrder.indexOf(draggedId);
+          const to = state.widgetOrder.indexOf(targetId);
+          if (from < 0 || to < 0) return;
+          state.widgetOrder.splice(from, 1);
+          state.widgetOrder.splice(to, 0, draggedId);
+          saveState(); renderToday();
+        });
+      });
+    }
+
+    /* Backup Export / Import / Reset */
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `plandy-2027-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      showToast('Бэкап экспортирован');
+    }
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = { ...defaultState(), ...JSON.parse(reader.result) };
+          saveState(); applyTheme(state.theme); applyNumFont(state.numFont); renderApp(); showToast('Данные импортированы');
+        } catch (err) { showToast('Ошибка чтения JSON'); }
+      };
+      reader.readAsText(file);
+    }
+    function resetAllData() {
+      state = defaultState();
+      saveState(); applyTheme(state.theme); applyNumFont(state.numFont); renderApp(); showToast('Данные сброшены к начальным');
+    }
+
+    /* Quick Command Modal (Ctrl+K) */
+    function openCommandModal() {
+      openModal(`
+        <h3 class="text-base font-bold mb-2">Быстрая команда</h3>
+        <p class="text-xs text-white/55 mb-3">Например: <code>/вода +1</code>, <code>/шаги +1000</code>, <code>/чтение +10</code>, <code>/задача позвонить</code></p>
+        <form onsubmit="event.preventDefault();const v=document.getElementById('qk-inp').value.trim();if(v){sendChat(v);closeModal();}">
+          <input id="qk-inp" autofocus placeholder="Введите команду..." class="glass-input w-full px-3 py-2.5 text-sm mb-3" />
+          <button class="btn-accent w-full py-2 text-sm">Выполнить</button>
+        </form>`);
+    }
+
+    /* =========================================================================
+       INIT
+       ========================================================================= */
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.onclick = () => applyTheme(btn.dataset.setTheme);
+    });
+    document.getElementById('snow-toggle-btn').onclick = () => {
+      state.snow = !state.snow; saveState(); showToast(state.snow ? 'Снег включён ❄️' : 'Снег выключен');
+    };
+    document.getElementById('open-numfont-btn').onclick = openNumFontModal;
+    document.getElementById('open-widgets-modal-btn').onclick = openWidgetsManager;
+    document.getElementById('open-cmd-btn').onclick = openCommandModal;
+
+    document.querySelectorAll('.preset-pill').forEach(pill => {
+      pill.onclick = () => {
+        const key = pill.dataset.preset;
+        state.preset = key;
+        const allowed = PRESETS[key] || PRESETS.all;
+        WIDGET_META.forEach(w => { state.enabledWidgets[w.id] = allowed.includes(w.id); });
+        saveState(); renderApp();
+      };
+    });
+
+    window.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCommandModal();
+      }
+    });
+
+    window.addEventListener('load', () => {
+      applyTheme(state.theme);
+      applyNumFont(state.numFont);
+      updateClockAndCountdown();
+      setInterval(updateClockAndCountdown, 30000);
+      initSnow();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
