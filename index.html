@@ -29,9 +29,6 @@
   </script>
 
   <style>
-    /* ============================================================
-       THEME VARIABLES (5 Dark Glass Palettes)
-       ============================================================ */
     :root, [data-theme="lavender"] {
       --bg-base: #0d0a1a;
       --bg-blob-1: rgba(139, 92, 246, 0.34);
@@ -153,7 +150,6 @@
       min-height: 100vh;
     }
 
-    /* Ambient animated nebula blobs */
     .nebula-bg {
       position: fixed;
       inset: 0;
@@ -176,7 +172,6 @@
       100% { transform: translate(35px, -25px) scale(1.08); }
     }
 
-    /* Optional Snow Canvas */
     #snow-canvas {
       position: fixed;
       inset: 0;
@@ -184,7 +179,6 @@
       pointer-events: none;
     }
 
-    /* Glassmorphic Card */
     .glass-card {
       background: var(--surface);
       backdrop-filter: blur(22px);
@@ -223,7 +217,6 @@
     [data-theme="ocean"] .glass-sidebar { background: rgba(9, 19, 40, 0.78); }
     [data-theme="amber"] .glass-sidebar { background: rgba(24, 17, 11, 0.78); }
 
-    /* Numeric Font Presets */
     [data-num-font="space"] { --num-font: 'Space Grotesk', 'Manrope', sans-serif; --num-spacing: -0.02em; }
     [data-num-font="manrope"] { --num-font: 'Manrope', system-ui, sans-serif; --num-spacing: -0.025em; }
     [data-num-font="mono"] { --num-font: 'JetBrains Mono', monospace; --num-spacing: -0.03em; }
@@ -231,7 +224,6 @@
     [data-num-font="unbounded"] { --num-font: 'Unbounded', 'Manrope', sans-serif; --num-spacing: -0.03em; }
     [data-num-font="pixel"] { --num-font: 'Pixelify Sans', 'JetBrains Mono', monospace; --num-spacing: 0.04em; }
 
-    /* LED Numeric Counter Styling */
     .led-num {
       font-family: var(--num-font, 'Space Grotesk', 'Manrope', sans-serif);
       letter-spacing: var(--num-spacing, -0.02em);
@@ -239,24 +231,14 @@
       text-shadow: 0 0 18px var(--accent-glow);
     }
 
-    /* Drag handle highlight */
-    .bento-card.dragging {
-      opacity: 0.45;
-      transform: scale(0.98);
-      border: 1px dashed var(--accent);
-    }
-    .bento-card.drag-over {
-      border: 1.5px solid var(--accent-2);
-      box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.25);
-    }
+    .bento-card.dragging { opacity: 0.45; transform: scale(0.98); border: 1px dashed var(--accent); }
+    .bento-card.drag-over { border: 1.5px solid var(--accent-2); box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.25); }
 
-    /* Custom Thin Scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
 
-    /* Inputs & range sliders */
     .glass-input {
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -265,23 +247,15 @@
       outline: none;
       transition: border-color 0.2s, background 0.2s;
     }
-    .glass-input:focus {
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.11);
-    }
-    input[type="range"] {
-      accent-color: var(--accent);
-    }
+    .glass-input:focus { border-color: var(--accent); background: rgba(255, 255, 255, 0.11); }
+    input[type="range"] { accent-color: var(--accent); }
     .btn-glass {
       background: rgba(255, 255, 255, 0.09);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 12px;
       transition: all 0.18s ease;
     }
-    .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.25);
-    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.25); }
     .btn-accent {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #0b0714;
@@ -291,7 +265,6 @@
     }
     .btn-accent:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
-    /* Responsive Bento Grid */
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -312,7 +285,6 @@
       .span-3, .span-4, .span-6, .span-12 { grid-column: span 12 / span 12; }
     }
 
-    /* Nav active */
     .nav-item.active {
       background: linear-gradient(135deg, rgba(167, 139, 250, 0.24), rgba(244, 114, 182, 0.16));
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -323,22 +295,16 @@
 </head>
 <body data-theme="lavender" data-num-font="space" class="antialiased selection:bg-purple-500/40">
 
-  <!-- Ambient Background -->
   <div class="nebula-bg">
     <div class="nebula-blob blob-1"></div>
     <div class="nebula-blob blob-2"></div>
     <div class="nebula-blob blob-3"></div>
   </div>
-  <!-- Optional Snow Canvas -->
   <canvas id="snow-canvas"></canvas>
 
-  <!-- Main App Shell -->
   <div class="relative z-10 flex min-h-screen">
-
-    <!-- Left Frosted Sidebar (Desktop) -->
     <aside class="hidden md:flex flex-col w-60 lg:w-64 shrink-0 glass-sidebar p-4 sticky top-0 h-screen justify-between">
       <div>
-        <!-- Brand -->
         <div class="flex items-center gap-3 px-2 py-2 mb-6">
           <div class="w-10 h-10 rounded-2xl flex items-center justify-center shadow-lg" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">
             <svg class="w-6 h-6 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
@@ -350,12 +316,9 @@
             <div class="text-xs font-semibold tracking-widest opacity-60">2027 EDITION</div>
           </div>
         </div>
-
-        <!-- 7 Nav Tabs -->
         <nav id="desktop-nav" class="flex flex-col gap-1.5"></nav>
       </div>
 
-      <!-- Bottom 2027 Countdown Decorative Card -->
       <div class="glass-card p-4 text-center relative overflow-hidden">
         <div class="absolute inset-0 opacity-20 pointer-events-none" style="background: radial-gradient(circle at 50% 30%, var(--accent), transparent 70%);"></div>
         <div class="relative z-10">
@@ -370,12 +333,9 @@
       </div>
     </aside>
 
-    <!-- Main Content Area -->
     <main class="flex-1 min-w-0 flex flex-col pb-24 md:pb-8">
-      <!-- Top Toolbar -->
       <header class="sticky top-0 z-30 px-4 md:px-6 py-3.5 backdrop-blur-xl bg-black/15 border-b border-white/10">
         <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
-          <!-- Date & Greeting -->
           <div class="flex items-center gap-3 min-w-0">
             <div class="md:hidden w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">
               <span class="font-extrabold text-slate-950 text-sm">P</span>
@@ -385,13 +345,11 @@
                 <h1 id="header-greeting" class="text-base md:text-lg font-bold truncate">Добрый день</h1>
                 <span id="header-clock" class="font-mono text-xs px-2 py-0.5 rounded-full bg-white/10 border border-white/10 text-white/90">08:32</span>
               </div>
-              <p id="header-date" class="text-xs text-white/60 truncate">Понедельник, 21 декабря 2026</p>
+              <p id="header-date" class="text-xs text-white/60 truncate">Вторник, 22 декабря 2026</p>
             </div>
           </div>
 
-          <!-- Right Controls -->
           <div class="flex flex-wrap items-center gap-2">
-            <!-- Theme Dots -->
             <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/5 border border-white/10" title="Тема оформления">
               <button data-set-theme="lavender" class="w-4 h-4 rounded-full bg-gradient-to-tr from-violet-500 to-pink-400 ring-2 ring-transparent hover:scale-110 transition" title="Лаванда"></button>
               <button data-set-theme="obsidian" class="w-4 h-4 rounded-full bg-gradient-to-tr from-zinc-700 to-zinc-300 ring-2 ring-transparent hover:scale-110 transition" title="Обсидиан"></button>
@@ -400,24 +358,20 @@
               <button data-set-theme="amber" class="w-4 h-4 rounded-full bg-gradient-to-tr from-amber-600 to-yellow-300 ring-2 ring-transparent hover:scale-110 transition" title="Янтарь"></button>
             </div>
 
-            <!-- Number font switcher -->
             <button id="open-numfont-btn" class="btn-glass px-2.5 py-1.5 text-xs font-mono flex items-center gap-1.5" title="Шрифт чисел">
               <span class="font-bold">123</span><span class="hidden sm:inline font-sans">Шрифт</span>
             </button>
 
-            <!-- Snow toggle -->
             <button id="snow-toggle-btn" class="btn-glass px-2.5 py-1.5 text-xs flex items-center gap-1.5" title="Снег">
               <span>❄️</span><span class="hidden sm:inline">Снег</span>
             </button>
 
-            <!-- Quick Command Ctrl+K -->
             <button id="open-cmd-btn" class="btn-glass px-2.5 py-1.5 text-xs flex items-center gap-1.5 text-white/80" title="Быстрая команда (Ctrl+K)">
               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
               <span class="hidden lg:inline">Команда</span>
               <kbd class="hidden lg:inline text-[10px] px-1 rounded bg-white/10 font-mono">⌘K</kbd>
             </button>
 
-            <!-- Configure Widgets -->
             <button id="open-widgets-modal-btn" class="btn-glass px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
               <span class="hidden sm:inline">Настроить плашки</span>
@@ -425,7 +379,6 @@
           </div>
         </div>
 
-        <!-- Preset Pills (only on Today tab) -->
         <div id="preset-bar" class="max-w-[1600px] mx-auto mt-2.5 flex items-center gap-2 overflow-x-auto pb-0.5">
           <span class="text-[11px] uppercase tracking-wider text-white/45 font-semibold shrink-0 mr-1">Пресеты:</span>
           <button data-preset="all" class="preset-pill px-3 py-1 rounded-full text-xs font-semibold border transition shrink-0">Все плашки</button>
@@ -435,29 +388,27 @@
         </div>
       </header>
 
-      <!-- Active Page View Container -->
       <section id="view-container" class="flex-1 w-full max-w-[1600px] mx-auto p-4 md:p-6"></section>
     </main>
 
-    <!-- Mobile Bottom Tab Bar -->
     <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-sidebar border-t border-white/15 px-1.5 py-1.5 flex items-center justify-around"></nav>
   </div>
 
-  <!-- Modal Root -->
   <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
     <div id="modal-box" class="glass-card w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 md:p-6 border border-white/20 shadow-2xl"></div>
   </div>
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed bottom-20 md:bottom-10 right-4 md:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
-    /* =========================================================================
-       PLANDY 2027 — COMPLETE STATE, STORAGE, RENDERERS & INTERACTIVITY
-       ========================================================================= */
     const STORAGE_KEY = 'plandy_2027_state_v2';
     const PREV_STORAGE_KEY = 'plandy_2027_state_v1';
+    const BACKUP_PREV_DAY_KEY = 'plandy_backup_prev';
+    const CLOUD_URL_KEY = 'plandy_cloud_url';
+    const CLOUD_TOKEN_KEY = 'plandy_cloud_token';
 
+    let cloudReady = false;
+    let syncTimer = null;
 
     const WIDGET_META = [
       { id: 'water', title: 'Вода и время суток', span: 'span-6', desc: 'Герой-карточка гидратации с кольцом' },
@@ -532,9 +483,19 @@
       { id: 'pixel', label: 'Pixelify Sans', desc: 'Пиксельный ретро', family: "'Pixelify Sans', 'JetBrains Mono', monospace", spacing: '0.04em' },
     ];
 
+    function getTodayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
     function defaultState() {
-      const todayISO = new Date().toISOString().slice(0, 10);
+      const todayISO = getTodayKey();
       return {
+        lastActiveDate: todayISO,
+        dailyHistory: {},
         activeTab: 'today',
         theme: 'lavender',
         numFont: 'space',
@@ -554,11 +515,7 @@
         mood: { level: 2, note: '' },
         steps: { current: 0, goal: 10000 },
         reading: { pages: 0, goal: 30, book: '' },
-        challenge: {
-          title: '10 000 шагов',
-          days: 14,
-          completed: []
-        },
+        challenge: { title: '10 000 шагов', days: 14, completed: [] },
         balance: [
           { label: 'Здоровье', value: 0 },
           { label: 'Учёба/Работа', value: 0 },
@@ -584,21 +541,11 @@
         pomodoro: { workMin: 25, breakMin: 5, task: '', sessionsToday: 0 },
         sleep: { bed: '00:00', wake: '00:00', quality: 0, energy: 0 },
         workout: { type: 'Отдых', duration: 0, note: '', weeklyCount: 0 },
-        nutrition: {
-          goal: { kcal: 2200, p: 150, f: 70, c: 230 },
-          meals: []
-        },
-        finance: {
-          budget: 800,
-          tx: []
-        },
+        nutrition: { goal: { kcal: 2200, p: 150, f: 70, c: 230 }, meals: [] },
+        finance: { budget: 800, tx: [] },
         schedule: [],
-        deadlines: [
-          { id: 'd1', title: 'Новый год 2027', date: '2027-01-01' },
-        ],
-        clean: [
-          { id: 'c1', title: 'Без сладкого', startDate: todayISO },
-        ],
+        deadlines: [{ id: 'd1', title: 'Новый год 2027', date: '2027-01-01' }],
+        clean: [{ id: 'c1', title: 'Без сладкого', startDate: todayISO }],
         weeklyData: [
           { day: 'Пн', steps: 0, water: 0, reading: 0, sleep: 0, mood: 0 },
           { day: 'Вт', steps: 0, water: 0, reading: 0, sleep: 0, mood: 0 },
@@ -647,7 +594,6 @@
           const parsed = JSON.parse(raw);
           return { ...defaultState(), ...parsed };
         }
-        // Переносим только настройки оформления и раскладки, все показатели — с нуля
         const fresh = defaultState();
         const prevRaw = localStorage.getItem(PREV_STORAGE_KEY);
         if (prevRaw) {
@@ -662,71 +608,165 @@
         return defaultState();
       }
     }
-    const CLOUD_URL_KEY = "plandy_cloud_url";
-const CLOUD_TOKEN_KEY = "plandy_cloud_token";
 
-function getCloudConfig() {
-  const params = new URLSearchParams(window.location.search);
-  const urlParam = params.get("cloud_url");
-  const tokenParam = params.get("cloud_token");
+    function getCloudConfig() {
+      const params = new URLSearchParams(window.location.search);
+      const urlParam = params.get('cloud_url');
+      const tokenParam = params.get('cloud_token');
 
-  if (urlParam && tokenParam) {
-    localStorage.setItem(CLOUD_URL_KEY, urlParam);
-    localStorage.setItem(CLOUD_TOKEN_KEY, tokenParam);
-    // Убираем ключ из адресной строки после сохранения, чтобы не светился
-    window.history.replaceState({}, document.title, window.location.pathname);
-  }
+      if (urlParam && tokenParam) {
+        localStorage.setItem(CLOUD_URL_KEY, urlParam);
+        localStorage.setItem(CLOUD_TOKEN_KEY, tokenParam);
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
 
-  return {
-    url: localStorage.getItem(CLOUD_URL_KEY) || "",
-    token: localStorage.getItem(CLOUD_TOKEN_KEY) || ""
-  };
-}
-async function pullFromCloud() {
-  const { url, token } = getCloudConfig();
-  if (!url || !token) return;
-  try {
-    const res = await fetch(`${url}?token=${encodeURIComponent(token)}`);
-    const json = await res.json();
-    if (json.ok && json.data && Object.keys(json.data).length > 0) {
-      state = json.data;
-      localStorage.setItem("plandy_2027_state_v2", JSON.stringify(state));
-      if (typeof renderApp === "function") renderApp();
+      return {
+        url: localStorage.getItem(CLOUD_URL_KEY) || '',
+        token: localStorage.getItem(CLOUD_TOKEN_KEY) || ''
+      };
     }
-  } catch (err) {
-    console.warn("Ошибка загрузки из облака:", err);
-  }
-}
 
-let syncTimer = null;
-function pushToCloud() {
-  const { url, token } = getCloudConfig();
-  if (!url || !token) return;
-  clearTimeout(syncTimer);
-  syncTimer = setTimeout(async () => {
-    try {
-      await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ token, data: state })
-      });
-    } catch (err) {
-      console.warn("Ошибка отправки в облако:", err);
+    function setSyncBadge(text, color) {
+      let el = document.getElementById('sync-status-badge');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'sync-status-badge';
+        el.style.cssText = 'position:fixed;bottom:10px;right:12px;font-size:11px;opacity:0.85;z-index:45;pointer-events:none;font-family:Manrope,sans-serif;padding:3px 9px;border-radius:999px;background:rgba(15,12,28,0.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.1);';
+        document.body.appendChild(el);
+      }
+      el.textContent = `● ${text}`;
+      el.style.color = color;
     }
-  }, 1000);
-}
+
+    function calcSleepHoursNum(bed, wake) {
+      const [bh, bm] = (bed || '00:00').split(':').map(Number);
+      const [wh, wm] = (wake || '00:00').split(':').map(Number);
+      let mins = (wh * 60 + wm) - (bh * 60 + bm);
+      if (mins < 0) mins += 1440;
+      return Math.round((mins / 60) * 10) / 10;
+    }
+
+    function checkNewDay() {
+      const today = getTodayKey();
+      if (!state.lastActiveDate) {
+        state.lastActiveDate = today;
+        return;
+      }
+      if (state.lastActiveDate === today) return;
+
+      // Сохраняем полный бэкап предыдущего дня перед сбросом
+      try {
+        localStorage.setItem(BACKUP_PREV_DAY_KEY, JSON.stringify(state));
+      } catch (e) {}
+
+      const prevDateStr = state.lastActiveDate;
+      const sleepHrs = calcSleepHoursNum(state.sleep?.bed, state.sleep?.wake);
+
+      if (!state.dailyHistory) state.dailyHistory = {};
+      state.dailyHistory[prevDateStr] = {
+        water: state.water?.current ?? 0,
+        steps: state.steps?.current ?? 0,
+        pages: state.reading?.pages ?? 0,
+        sleep: sleepHrs,
+        energy: state.sleep?.energy ?? 0,
+        mood: state.mood?.level ?? 0,
+        pomodoro: state.pomodoro?.sessionsToday ?? 0
+      };
+
+      // Обновляем график текущей недели (Пн=0 ... Вс=6)
+      const prevD = new Date(prevDateStr + 'T12:00:00');
+      const dayIdx = (prevD.getDay() + 6) % 7;
+      if (state.weeklyData && state.weeklyData[dayIdx]) {
+        state.weeklyData[dayIdx].steps = state.steps?.current ?? 0;
+        state.weeklyData[dayIdx].water = state.water?.current ?? 0;
+        state.weeklyData[dayIdx].reading = state.reading?.pages ?? 0;
+        state.weeklyData[dayIdx].sleep = sleepHrs;
+        state.weeklyData[dayIdx].mood = state.mood?.level ?? 0;
+      }
+
+      // Сброс дневных счётчиков под новую дату
+      if (state.water) state.water.current = 0;
+      if (state.steps) state.steps.current = 0;
+      if (state.reading) state.reading.pages = 0;
+      if (state.pomodoro) state.pomodoro.sessionsToday = 0;
+      if (Array.isArray(state.vitamins)) state.vitamins.forEach(v => v.done = false);
+      if (state.sleep) {
+        state.sleep.bed = '00:00';
+        state.sleep.wake = '00:00';
+        state.sleep.quality = 0;
+        state.sleep.energy = 0;
+      }
+
+      state.lastActiveDate = today;
+      saveState();
+      showToast(`Новый день (${today}): вчерашние данные в архиве`);
+    }
+
+    async function pullFromCloud() {
+      const { url, token } = getCloudConfig();
+      if (!url || !token) {
+        cloudReady = true;
+        setSyncBadge('Локально', '#a1a1aa');
+        return;
+      }
+      setSyncBadge('Загрузка...', '#f59e0b');
+      try {
+        const res = await fetch(`${url}?token=${encodeURIComponent(token)}`);
+        const json = await res.json();
+        if (json.ok && json.data && Object.keys(json.data).length > 0) {
+          state = { ...defaultState(), ...json.data };
+          checkNewDay();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          applyTheme(state.theme, true);
+          applyNumFont(state.numFont, true);
+          if (typeof renderApp === 'function') renderApp();
+          setSyncBadge('Синхронизировано', '#22c55e');
+        } else if (!json.ok) {
+          setSyncBadge('Ошибка ключа', '#ef4444');
+        } else {
+          setSyncBadge('Облако пустое', '#a1a1aa');
+        }
+      } catch (err) {
+        console.warn('Ошибка загрузки из облака:', err);
+        setSyncBadge('Офлайн', '#ef4444');
+      } finally {
+        cloudReady = true;
+      }
+    }
+
+    function pushToCloud() {
+      if (!cloudReady) return;
+      const { url, token } = getCloudConfig();
+      if (!url || !token) return;
+      clearTimeout(syncTimer);
+      setSyncBadge('Сохранение...', '#f59e0b');
+      syncTimer = setTimeout(async () => {
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ token, data: state })
+          });
+          const json = await res.json();
+          if (json.ok) setSyncBadge('Сохранено', '#22c55e');
+          else setSyncBadge('Ошибка ключа', '#ef4444');
+        } catch (err) {
+          console.warn('Ошибка отправки в облако:', err);
+          setSyncBadge('Нет сети', '#ef4444');
+        }
+      }, 800);
+    }
+
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
-    pushToCloud();
+      pushToCloud();
     }
 
-    /* Timer states (not persisted while ticking) */
     let stretchTimer = { sec: 600, total: 600, running: false, interval: null };
     let pomoTimer = { sec: 1500, total: 1500, mode: 'work', running: false, interval: null };
 
-    /* Audio Beep via Web Audio API */
     function playChime() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -742,25 +782,30 @@ function pushToCloud() {
       } catch (e) {}
     }
 
-    /* Toast */
-    function showToast(msg) {
+    function showToast(msg, undoFn = null) {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
-      el.className = 'pointer-events-auto glass-card px-4 py-2.5 text-sm font-medium flex items-center gap-2 border border-white/20 shadow-xl transition-all duration-300 translate-y-2 opacity-0';
+      el.className = 'pointer-events-auto glass-card px-4 py-2.5 text-sm font-medium flex items-center gap-3 border border-white/20 shadow-xl transition-all duration-300 translate-y-2 opacity-0';
       el.innerHTML = `<span style="color:var(--accent)">✦</span><span>${escapeHtml(msg)}</span>`;
+      if (typeof undoFn === 'function') {
+        const btn = document.createElement('button');
+        btn.className = 'text-xs font-bold px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-white transition';
+        btn.textContent = 'Отменить';
+        btn.onclick = () => { undoFn(); el.remove(); };
+        el.appendChild(btn);
+      }
       container.appendChild(el);
       requestAnimationFrame(() => { el.classList.remove('translate-y-2', 'opacity-0'); });
       setTimeout(() => {
         el.classList.add('translate-y-2', 'opacity-0');
         setTimeout(() => el.remove(), 300);
-      }, 2800);
+      }, undoFn ? 5000 : 2800);
     }
 
     function escapeHtml(s) {
       return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     }
 
-    /* Calculate dynamic XP / Stars */
     function calcStars() {
       let pts = state.xpBonus || 0;
       pts += state.water.current * 5;
@@ -791,9 +836,6 @@ function pushToCloud() {
       return { label: 'НОЧЬ', greet: 'Спокойной ночи' };
     }
 
-    /* =========================================================================
-       MODAL HELPER
-       ========================================================================= */
     function openModal(html) {
       const root = document.getElementById('modal-root');
       const box = document.getElementById('modal-box');
@@ -810,24 +852,21 @@ function pushToCloud() {
       if (e.target.id === 'modal-root') closeModal();
     });
 
-    /* =========================================================================
-       HEADER, CLOCK, THEME, SNOW
-       ========================================================================= */
-    function applyTheme(theme) {
+    function applyTheme(theme, skipSave = false) {
       state.theme = theme;
       document.body.setAttribute('data-theme', theme);
       document.querySelectorAll('[data-set-theme]').forEach(btn => {
         btn.classList.toggle('ring-white', btn.dataset.setTheme === theme);
         btn.classList.toggle('ring-transparent', btn.dataset.setTheme !== theme);
       });
-      saveState();
+      if (!skipSave) saveState();
     }
 
-    function applyNumFont(fontId) {
+    function applyNumFont(fontId, skipSave = false) {
       const valid = NUM_FONTS.some(f => f.id === fontId) ? fontId : 'space';
       state.numFont = valid;
       document.body.setAttribute('data-num-font', valid);
-      saveState();
+      if (!skipSave) saveState();
     }
 
     function openNumFontModal() {
@@ -859,14 +898,11 @@ function pushToCloud() {
       const cdBarFill = document.querySelector('#sidebar-countdown-bar > div');
 
       if (greetEl) greetEl.textContent = tod.greet;
-      if (clockEl) {
-        clockEl.textContent = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-      }
+      if (clockEl) clockEl.textContent = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
       if (dateEl) {
         const formatted = now.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
         dateEl.textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
       }
-
       if (cdLabelEl && cdBarFill) {
         const target = new Date('2027-01-01T00:00:00');
         const diffMs = target - now;
@@ -887,16 +923,12 @@ function pushToCloud() {
       }
     }
 
-    /* Snow Canvas */
     let snowFlakes = [];
     let snowAnimId = null;
     function initSnow() {
       const canvas = document.getElementById('snow-canvas');
       const ctx = canvas.getContext('2d');
-      function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
+      function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
       resize();
       window.addEventListener('resize', resize);
       snowFlakes = Array.from({ length: 55 }, () => ({
@@ -924,9 +956,6 @@ function pushToCloud() {
       if (!snowAnimId) draw();
     }
 
-    /* =========================================================================
-       NAVIGATION
-       ========================================================================= */
     function renderNav() {
       const desktop = document.getElementById('desktop-nav');
       const mobile = document.getElementById('mobile-nav');
@@ -944,11 +973,7 @@ function pushToCloud() {
       `).join('');
 
       document.querySelectorAll('[data-nav]').forEach(btn => {
-        btn.onclick = () => {
-          state.activeTab = btn.dataset.nav;
-          saveState();
-          renderApp();
-        };
+        btn.onclick = () => { state.activeTab = btn.dataset.nav; saveState(); renderApp(); };
       });
 
       const presetBar = document.getElementById('preset-bar');
@@ -959,16 +984,11 @@ function pushToCloud() {
       });
     }
 
-    /* =========================================================================
-       BENTO WIDGET RENDERERS (25 WIDGETS)
-       ========================================================================= */
     function renderWidget(id) {
       const meta = WIDGET_META.find(w => w.id === id);
       if (!meta || !state.enabledWidgets[id]) return '';
-
       const dragHandle = `<button class="drag-handle cursor-grab active:cursor-grabbing text-white/30 hover:text-white/80 p-1 rounded" title="Перетащить">⋮⋮</button>`;
 
-      // 1. Water Hero
       if (id === 'water') {
         const pct = Math.min(100, (state.water.current / Math.max(1, state.water.goal)) * 100);
         const r = 46, circ = 2 * Math.PI * r;
@@ -1011,7 +1031,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 2. Vitamins
       if (id === 'vitamins') {
         const done = state.vitamins.filter(v => v.done).length;
         return `
@@ -1038,7 +1057,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 3. Week Sparkline
       if (id === 'weekSpark') {
         const bars = state.weeklyData.map(d => {
           const h = d.steps > 0 ? Math.max(18, Math.min(100, Math.round((d.steps / 10000) * 100))) : 0;
@@ -1055,7 +1073,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 4. Week %
       if (id === 'weekPct') {
         const pct = calcWeekCompletionPct();
         return `
@@ -1074,7 +1091,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 5. Streak
       if (id === 'streak') {
         return `
           <div class="bento-card ${meta.span} glass-streak p-4 flex flex-col justify-between" draggable="true" data-wid="streak">
@@ -1090,7 +1106,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 6. Mood
       if (id === 'mood') {
         const moods = [
           { icon: '⛈️', label: 'Шторм' },
@@ -1118,7 +1133,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 7. Steps
       if (id === 'steps') {
         const pct = Math.min(100, (state.steps.current / Math.max(1, state.steps.goal)) * 100);
         return `
@@ -1142,7 +1156,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 8. Reading
       if (id === 'reading') {
         const pct = Math.min(100, (state.reading.pages / Math.max(1, state.reading.goal)) * 100);
         return `
@@ -1168,7 +1181,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 9. Challenges
       if (id === 'challenges') {
         const dots = Array.from({ length: Math.min(state.challenge.days, 14) }, (_, i) => {
           const done = state.challenge.completed.includes(i);
@@ -1189,7 +1201,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 10. Wheel of Balance
       if (id === 'balance') {
         const avg = (state.balance.reduce((s, b) => s + b.value, 0) / state.balance.length).toFixed(1);
         const cx = 60, cy = 60, maxR = 46;
@@ -1224,7 +1235,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 11. Medals
       if (id === 'medals') {
         const unlocked = MEDALS_DEF.filter(m => m.check(state));
         return `
@@ -1239,11 +1249,10 @@ function pushToCloud() {
                 return `<div title="${m.title}" class="w-11 h-11 rounded-full shrink-0 flex items-center justify-center text-xl border transition ${ok ? 'bg-white/20 border-amber-300/60 shadow-[0_0_16px_rgba(251,191,36,0.45)]' : 'bg-white/5 border-white/10 grayscale opacity-40'}">${m.icon}</div>`;
               }).join('')}
             </div>
-            <button onclick="openMedalsModal()" class="btn-glass w-full py-1.5 mt-2 text-xs font-semibold">Все медали →</button>
+            <button onclick="state.activeTab='profile';saveState();renderApp()" class="btn-glass w-full py-1.5 mt-2 text-xs font-semibold">Все медали →</button>
           </div>`;
       }
 
-      // 12. Note of the day
       if (id === 'note') {
         return `
           <div class="bento-card ${meta.span} glass-card p-4 flex flex-col" draggable="true" data-wid="note">
@@ -1255,7 +1264,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 13. Stars / XP
       if (id === 'stars') {
         const stars = calcStars();
         const level = Math.floor(stars / 250) + 1;
@@ -1279,7 +1287,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 14. Stretch / Quick Timer
       if (id === 'stretch') {
         const mm = String(Math.floor(stretchTimer.sec / 60)).padStart(2, '0');
         const ss = String(stretchTimer.sec % 60).padStart(2, '0');
@@ -1300,7 +1307,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 15. To-Do
       if (id === 'todo') {
         const list = state.todos.filter(t => state.todoFilter === 'all' ? true : (state.todoFilter === 'active' ? !t.done : t.done));
         const activeCount = state.todos.filter(t => !t.done).length;
@@ -1339,7 +1345,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 16. Top-3 MIT + Gratitude
       if (id === 'mit') {
         return `
           <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="mit">
@@ -1364,7 +1369,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 17. Habit Matrix
       if (id === 'habits') {
         return `
           <div class="bento-card ${meta.span} glass-card p-4 overflow-x-auto" draggable="true" data-wid="habits">
@@ -1400,7 +1404,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 18. Pomodoro
       if (id === 'pomodoro') {
         const mm = String(Math.floor(pomoTimer.sec / 60)).padStart(2, '0');
         const ss = String(pomoTimer.sec % 60).padStart(2, '0');
@@ -1424,7 +1427,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 19. Sleep
       if (id === 'sleep') {
         const dur = calcSleepDuration(state.sleep.bed, state.sleep.wake);
         return `
@@ -1450,7 +1452,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 20. Workout
       if (id === 'workout') {
         const types = ['Зал', 'Кардио', 'Дома', 'Растяжка', 'Отдых'];
         return `
@@ -1463,14 +1464,13 @@ function pushToCloud() {
               ${types.map(t => `<button onclick="state.workout.type='${t}';saveState();renderToday()" class="px-2 py-1 rounded-lg text-[11px] font-semibold transition ${state.workout.type===t?'bg-white/25 text-white':'bg-white/5 text-white/55'}">${t}</button>`).join('')}
             </div>
             <div class="flex gap-2 mt-1">
-              <input type="number" value="${state.workout.duration}" onchange="state.workout.duration=+this.value;saveState()" class="glass-input w-16 px-2 py-1 text-xs" placeholder="мин" />
+              <input type="number" value="${state.workout.duration}" onchange="state.workout.duration=+this.value;saveState()" class="glass-input w-16 px-2 py-1 text-xs" placeholder="мин" title="Длительность в минутах" />
               <input value="${escapeHtml(state.workout.note)}" onchange="state.workout.note=this.value;saveState()" class="glass-input flex-1 px-2 py-1 text-xs" placeholder="Заметка..." />
             </div>
             <button onclick="state.workout.weeklyCount++;saveState();showToast('Тренировка записана!');renderToday()" class="btn-glass w-full py-1.5 mt-2 text-xs font-semibold">+ Засчитать тренировку</button>
           </div>`;
       }
 
-      // 21. Nutrition
       if (id === 'nutrition') {
         const totals = state.nutrition.meals.reduce((a, m) => ({ kcal: a.kcal+m.kcal, p: a.p+m.p, f: a.f+m.f, c: a.c+m.c }), {kcal:0,p:0,f:0,c:0});
         const g = state.nutrition.goal;
@@ -1500,7 +1500,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 22. Finance
       if (id === 'finance') {
         const exp = state.finance.tx.filter(t => t.type==='expense').reduce((s,t)=>s+t.amount,0);
         const inc = state.finance.tx.filter(t => t.type==='income').reduce((s,t)=>s+t.amount,0);
@@ -1531,7 +1530,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 23. Schedule
       if (id === 'schedule') {
         const sorted = [...state.schedule].sort((a,b) => a.time.localeCompare(b.time));
         return `
@@ -1556,7 +1554,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 24. Deadlines
       if (id === 'deadlines') {
         return `
           <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="deadlines">
@@ -1581,7 +1578,6 @@ function pushToCloud() {
           </div>`;
       }
 
-      // 25. Clean Days
       if (id === 'clean') {
         return `
           <div class="bento-card ${meta.span} glass-card p-4 flex flex-col justify-between" draggable="true" data-wid="clean">
@@ -1610,31 +1606,23 @@ function pushToCloud() {
     }
 
     function calcSleepDuration(bed, wake) {
-      const [bh, bm] = bed.split(':').map(Number);
-      const [wh, wm] = wake.split(':').map(Number);
+      const [bh, bm] = (bed || '00:00').split(':').map(Number);
+      const [wh, wm] = (wake || '00:00').split(':').map(Number);
       let mins = (wh * 60 + wm) - (bh * 60 + bm);
       if (mins < 0) mins += 1440;
       return `${Math.floor(mins/60)}ч ${mins%60}м`;
     }
 
-    /* =========================================================================
-       TAB VIEWS (7 SECTIONS)
-       ========================================================================= */
     function renderToday() {
       const c = document.getElementById('view-container');
-      const cardsHtml = state.widgetOrder.map(id => renderWidget(id)).join('');
-      c.innerHTML = `<div class="bento-grid">${cardsHtml}</div>`;
+      c.innerHTML = `<div class="bento-grid">${state.widgetOrder.map(id => renderWidget(id)).join('')}</div>`;
       attachDragAndDrop();
     }
 
     function renderWeek() {
       const c = document.getElementById('view-container');
       const maxSteps = Math.max(...state.weeklyData.map(d => d.steps), 10000);
-      const pts = state.weeklyData.map((d, i) => {
-        const x = 40 + i * 95;
-        const y = 160 - (d.steps / maxSteps) * 130;
-        return `${x},${y}`;
-      }).join(' ');
+      const pts = state.weeklyData.map((d, i) => `${40 + i * 95},${160 - (d.steps / maxSteps) * 130}`).join(' ');
       const circles = state.weeklyData.map((d, i) => {
         const x = 40 + i * 95;
         const y = 160 - (d.steps / maxSteps) * 130;
@@ -1688,7 +1676,7 @@ function pushToCloud() {
           <form onsubmit="saveJournalEntry(event)" class="lg:col-span-5 glass-card p-5 space-y-3 h-fit">
             <h2 class="text-lg font-bold">Новая запись в дневнике</h2>
             <div class="flex gap-2">
-              <input name="date" type="date" value="${new Date().toISOString().slice(0,10)}" class="glass-input px-3 py-2 text-xs flex-1" required />
+              <input name="date" type="date" value="${getTodayKey()}" class="glass-input px-3 py-2 text-xs flex-1" required />
               <select name="mood" class="glass-input px-3 py-2 text-xs bg-slate-900">
                 <option>Ясно</option><option selected>Лёгкие облака</option><option>Облачно</option><option>Дождь</option><option>Шторм</option>
               </select>
@@ -1816,10 +1804,32 @@ function pushToCloud() {
         </div>`;
     }
 
+    function saveCloudConfigFromUI() {
+      const url = document.getElementById('cfg-cloud-url').value.trim();
+      const token = document.getElementById('cfg-cloud-token').value.trim();
+      localStorage.setItem(CLOUD_URL_KEY, url);
+      localStorage.setItem(CLOUD_TOKEN_KEY, token);
+      showToast('Настройки облака сохранены');
+      pullFromCloud();
+    }
+
+    function restorePrevDayBackup() {
+      try {
+        const raw = localStorage.getItem(BACKUP_PREV_DAY_KEY);
+        if (!raw) { showToast('Резервная копия не найдена'); return; }
+        state = { ...defaultState(), ...JSON.parse(raw) };
+        saveState(); renderApp();
+        showToast('Данные восстановлены из бэкапа прошлого дня');
+      } catch (e) { showToast('Ошибка восстановления'); }
+    }
+
     function renderProfile() {
       const c = document.getElementById('view-container');
       const stars = calcStars();
       const level = Math.floor(stars / 250) + 1;
+      const cfg = getCloudConfig();
+      const historyCount = Object.keys(state.dailyHistory || {}).length;
+
       c.innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div class="lg:col-span-5 glass-card p-5 space-y-4">
@@ -1828,18 +1838,32 @@ function pushToCloud() {
               <div>
                 <h2 class="text-xl font-bold">Профиль Plandy</h2>
                 <div class="text-xs text-white/65">Уровень ${level} · ${stars} XP · Серия ${state.streak.current} дн.</div>
+                <div class="text-[11px] text-white/45 mt-0.5">Дней в архиве: ${historyCount} · Дата: ${state.lastActiveDate}</div>
               </div>
             </div>
+
+            <div class="space-y-2 pt-3 border-t border-white/10">
+              <div class="text-xs font-semibold text-white/80">Облачная синхронизация (Google Таблица)</div>
+              <input id="cfg-cloud-url" value="${escapeHtml(cfg.url)}" placeholder="Ссылка https://script.google.com/macros/s/.../exec" class="glass-input w-full px-3 py-2 text-xs font-mono" />
+              <input id="cfg-cloud-token" value="${escapeHtml(cfg.token)}" type="password" placeholder="Секретный ключ (SECRET)" class="glass-input w-full px-3 py-2 text-xs font-mono" />
+              <div class="flex gap-2">
+                <button onclick="saveCloudConfigFromUI()" class="btn-accent flex-1 py-2 text-xs">Сохранить и синхронизировать</button>
+                <button onclick="pullFromCloud()" class="btn-glass px-3 py-2 text-xs" title="Загрузить из облака">↻</button>
+              </div>
+            </div>
+
             <div class="space-y-2 pt-2 border-t border-white/10">
               <div class="text-xs font-semibold text-white/70">Валюта</div>
               <div class="flex gap-2">
                 ${['€','$','₽'].map(cur => `<button onclick="state.currency='${cur}';saveState();renderProfile()" class="px-4 py-1.5 rounded-xl text-sm font-bold border ${state.currency===cur?'bg-white/20 border-white/40':'bg-white/5 border-white/10'}">${cur}</button>`).join('')}
               </div>
             </div>
+
             <div class="flex items-center justify-between pt-2 border-t border-white/10">
               <span class="text-sm font-semibold">Эффект снега ❄️</span>
               <button onclick="state.snow=!state.snow;saveState();renderProfile()" class="btn-glass px-4 py-1.5 text-xs font-bold">${state.snow ? 'Включён' : 'Выключен'}</button>
             </div>
+
             <div class="space-y-2 pt-2 border-t border-white/10">
               <div class="text-xs font-semibold text-white/70">Шрифт чисел</div>
               <div class="grid grid-cols-2 gap-2">
@@ -1851,11 +1875,13 @@ function pushToCloud() {
                 `).join('')}
               </div>
             </div>
+
             <div class="space-y-2 pt-2 border-t border-white/10">
-              <div class="text-xs font-semibold text-white/70">Резервная копия (JSON)</div>
+              <div class="text-xs font-semibold text-white/70">Резервная копия</div>
               <div class="flex flex-wrap gap-2">
                 <button onclick="exportBackup()" class="btn-glass px-3.5 py-2 text-xs font-semibold">⬇ Экспорт JSON</button>
                 <label class="btn-glass px-3.5 py-2 text-xs font-semibold cursor-pointer">⬆ Импорт JSON<input type="file" accept=".json" onchange="importBackup(event)" class="hidden" /></label>
+                <button onclick="restorePrevDayBackup()" class="btn-glass px-3.5 py-2 text-xs font-semibold">↺ Откат дня</button>
                 <button onclick="resetAllData()" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-rose-500/20 border border-rose-400/35 text-rose-200 hover:bg-rose-500/30">Сбросить всё</button>
               </div>
             </div>
@@ -1884,13 +1910,11 @@ function pushToCloud() {
       else if (state.activeTab === 'profile') renderProfile();
     }
 
-    /* =========================================================================
-       WIDGET ACTIONS
-       ========================================================================= */
     function changeWater(delta) {
-      const prev = state.water.current;
+      const prevVal = state.water.current;
       state.water.current = Math.max(0, state.water.current + delta);
-      if (prev < state.water.goal && state.water.current >= state.water.goal) showToast('Кольцо воды закрыто! 💧');
+      if (prevVal < state.water.goal && state.water.current >= state.water.goal) showToast('Кольцо воды закрыто! 💧');
+      else if (delta !== 0) showToast(`Вода: ${state.water.current}/${state.water.goal}`, () => { state.water.current = prevVal; saveState(); renderToday(); });
       saveState(); renderToday();
     }
     function openWaterSettings() {
@@ -1902,15 +1926,8 @@ function pushToCloud() {
           <button onclick="state.water.goal=Math.max(1,+document.getElementById('wg-input').value);state.water.mlPerGlass=Math.max(50,+document.getElementById('wml-input').value);saveState();closeModal();renderToday()" class="btn-accent w-full py-2 text-sm">Сохранить</button>
         </div>`);
     }
-    function toggleVitamin(id) {
-      const v = state.vitamins.find(x => x.id === id);
-      if (v) v.done = !v.done;
-      saveState(); renderToday();
-    }
-    function deleteVitamin(id) {
-      state.vitamins = state.vitamins.filter(x => x.id !== id);
-      saveState(); renderToday();
-    }
+    function toggleVitamin(id) { const v = state.vitamins.find(x => x.id === id); if (v) v.done = !v.done; saveState(); renderToday(); }
+    function deleteVitamin(id) { state.vitamins = state.vitamins.filter(x => x.id !== id); saveState(); renderToday(); }
     function openAddVitamin() {
       openModal(`
         <h3 class="text-lg font-bold mb-3">Добавить витамин</h3>
@@ -1920,9 +1937,7 @@ function pushToCloud() {
           <button onclick="const n=document.getElementById('vn-name').value.trim();if(n){state.vitamins.push({id:'v'+Date.now(),name:n,time:document.getElementById('vn-time').value||'Днём',done:false});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Добавить</button>
         </div>`);
     }
-    function openWeekReflection() {
-      state.activeTab = 'week'; saveState(); renderApp();
-    }
+    function openWeekReflection() { state.activeTab = 'week'; saveState(); renderApp(); }
     function incrementStreak() {
       state.streak.current++;
       if (state.streak.current > state.streak.best) state.streak.best = state.streak.current;
@@ -1931,9 +1946,10 @@ function pushToCloud() {
     }
     function setMood(lvl) { state.mood.level = lvl; saveState(); renderToday(); }
     function addSteps(d) {
-      const prev = state.steps.current;
+      const prevVal = state.steps.current;
       state.steps.current = Math.max(0, state.steps.current + d);
-      if (prev < state.steps.goal && state.steps.current >= state.steps.goal) showToast('Цель по шагам достигнута! 👟');
+      if (prevVal < state.steps.goal && state.steps.current >= state.steps.goal) showToast('Цель по шагам достигнута! 👟');
+      else if (d !== 0) showToast(`Шаги: ${d > 0 ? '+' : ''}${d}`, () => { state.steps.current = prevVal; saveState(); renderToday(); });
       saveState(); renderToday();
     }
     function editStepsModal() {
@@ -1946,7 +1962,9 @@ function pushToCloud() {
         </div>`);
     }
     function addReading(d) {
+      const prevVal = state.reading.pages;
       state.reading.pages = Math.max(0, state.reading.pages + d);
+      if (d !== 0) showToast(`Чтение: ${state.reading.pages} стр.`, () => { state.reading.pages = prevVal; saveState(); renderToday(); });
       saveState(); renderToday();
     }
     function editReadingModal() {
@@ -1990,82 +2008,44 @@ function pushToCloud() {
         </div>`);
     }
 
-    /* Stretch Timer */
-    function setStretchPreset(min) {
-      clearInterval(stretchTimer.interval);
-      stretchTimer.running = false;
-      stretchTimer.total = min * 60;
-      stretchTimer.sec = min * 60;
-      renderToday();
-    }
+    function setStretchPreset(min) { clearInterval(stretchTimer.interval); stretchTimer.running = false; stretchTimer.total = min * 60; stretchTimer.sec = min * 60; renderToday(); }
     function toggleStretchTimer() {
-      if (stretchTimer.running) {
-        clearInterval(stretchTimer.interval);
-        stretchTimer.running = false;
-      } else {
+      if (stretchTimer.running) { clearInterval(stretchTimer.interval); stretchTimer.running = false; }
+      else {
         stretchTimer.running = true;
         stretchTimer.interval = setInterval(() => {
           stretchTimer.sec--;
           const el = document.getElementById('stretch-display');
           if (el) el.textContent = `${String(Math.floor(stretchTimer.sec/60)).padStart(2,'0')}:${String(stretchTimer.sec%60).padStart(2,'0')}`;
           if (stretchTimer.sec <= 0) {
-            clearInterval(stretchTimer.interval);
-            stretchTimer.running = false;
-            stretchTimer.sec = stretchTimer.total;
-            playChime();
-            showToast('Таймер растяжки завершён! 🤸');
-            renderToday();
+            clearInterval(stretchTimer.interval); stretchTimer.running = false; stretchTimer.sec = stretchTimer.total;
+            playChime(); showToast('Таймер растяжки завершён! 🤸'); renderToday();
           }
         }, 1000);
       }
       renderToday();
     }
-    function resetStretchTimer() {
-      clearInterval(stretchTimer.interval);
-      stretchTimer.running = false;
-      stretchTimer.sec = stretchTimer.total;
-      renderToday();
-    }
+    function resetStretchTimer() { clearInterval(stretchTimer.interval); stretchTimer.running = false; stretchTimer.sec = stretchTimer.total; renderToday(); }
 
-    /* Pomodoro Timer */
-    function setPomoPreset(w, b) {
-      clearInterval(pomoTimer.interval);
-      pomoTimer.running = false;
-      state.pomodoro.workMin = w; state.pomodoro.breakMin = b;
-      pomoTimer.total = w * 60; pomoTimer.sec = w * 60;
-      saveState(); renderToday();
-    }
+    function setPomoPreset(w, b) { clearInterval(pomoTimer.interval); pomoTimer.running = false; state.pomodoro.workMin = w; state.pomodoro.breakMin = b; pomoTimer.total = w * 60; pomoTimer.sec = w * 60; saveState(); renderToday(); }
     function togglePomo() {
-      if (pomoTimer.running) {
-        clearInterval(pomoTimer.interval);
-        pomoTimer.running = false;
-      } else {
+      if (pomoTimer.running) { clearInterval(pomoTimer.interval); pomoTimer.running = false; }
+      else {
         pomoTimer.running = true;
         pomoTimer.interval = setInterval(() => {
           pomoTimer.sec--;
           const el = document.getElementById('pomo-display');
           if (el) el.textContent = `${String(Math.floor(pomoTimer.sec/60)).padStart(2,'0')}:${String(pomoTimer.sec%60).padStart(2,'0')}`;
           if (pomoTimer.sec <= 0) {
-            clearInterval(pomoTimer.interval);
-            pomoTimer.running = false;
-            state.pomodoro.sessionsToday++;
-            pomoTimer.sec = state.pomodoro.workMin * 60;
-            playChime();
-            showToast('Фокус-сессия завершена! +25 XP 🍅');
-            saveState(); renderToday();
+            clearInterval(pomoTimer.interval); pomoTimer.running = false; state.pomodoro.sessionsToday++; pomoTimer.sec = state.pomodoro.workMin * 60;
+            playChime(); showToast('Фокус-сессия завершена! +25 XP 🍅'); saveState(); renderToday();
           }
         }, 1000);
       }
       renderToday();
     }
-    function resetPomo() {
-      clearInterval(pomoTimer.interval);
-      pomoTimer.running = false;
-      pomoTimer.sec = state.pomodoro.workMin * 60;
-      renderToday();
-    }
+    function resetPomo() { clearInterval(pomoTimer.interval); pomoTimer.running = false; pomoTimer.sec = state.pomodoro.workMin * 60; renderToday(); }
 
-    /* To-Do, Habits, Nutrition, Finance, Schedule, Deadlines, Clean */
     function addTodoForm(e) {
       e.preventDefault();
       const inp = document.getElementById('todo-input');
@@ -2074,134 +2054,52 @@ function pushToCloud() {
       state.todos.unshift({ id: 't'+Date.now(), text: inp.value.trim(), priority: prio, tag: '#день', done: false });
       saveState(); renderToday();
     }
-    function toggleTodo(id) {
-      const t = state.todos.find(x => x.id === id);
-      if (t) t.done = !t.done;
-      saveState(); renderToday();
-    }
+    function toggleTodo(id) { const t = state.todos.find(x => x.id === id); if (t) t.done = !t.done; saveState(); renderToday(); }
     function deleteTodo(id) { state.todos = state.todos.filter(x => x.id !== id); saveState(); renderToday(); }
-
-    function toggleHabit(id, di) {
-      const h = state.habits.find(x => x.id === id);
-      if (h) h.days[di] = !h.days[di];
-      saveState(); renderToday();
-    }
+    function toggleHabit(id, di) { const h = state.habits.find(x => x.id === id); if (h) h.days[di] = !h.days[di]; saveState(); renderToday(); }
     function deleteHabit(id) { state.habits = state.habits.filter(x => x.id !== id); saveState(); renderToday(); }
     function openAddHabit() {
-      openModal(`
-        <h3 class="text-lg font-bold mb-3">Новая привычка</h3>
-        <input id="hab-name" placeholder="Например: Медитация" class="glass-input w-full px-3 py-2 text-sm mb-3" />
-        <button onclick="const n=document.getElementById('hab-name').value.trim();if(n){state.habits.push({id:'h'+Date.now(),name:n,days:[false,false,false,false,false,false,false]});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Добавить</button>`);
+      openModal(`<h3 class="text-lg font-bold mb-3">Новая привычка</h3><input id="hab-name" placeholder="Например: Медитация" class="glass-input w-full px-3 py-2 text-sm mb-3" /><button onclick="const n=document.getElementById('hab-name').value.trim();if(n){state.habits.push({id:'h'+Date.now(),name:n,days:[false,false,false,false,false,false,false]});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Добавить</button>`);
     }
-
     function openAddMealModal() {
-      openModal(`
-        <h3 class="text-lg font-bold mb-3">Добавить приём пищи</h3>
-        <div class="space-y-2.5">
-          <input id="ml-name" placeholder="Название блюда" class="glass-input w-full px-3 py-2 text-sm" />
-          <div class="grid grid-cols-2 gap-2">
-            <input id="ml-kcal" type="number" placeholder="Ккал" class="glass-input px-3 py-2 text-sm" />
-            <input id="ml-p" type="number" placeholder="Белки (г)" class="glass-input px-3 py-2 text-sm" />
-            <input id="ml-f" type="number" placeholder="Жиры (г)" class="glass-input px-3 py-2 text-sm" />
-            <input id="ml-c" type="number" placeholder="Углеводы (г)" class="glass-input px-3 py-2 text-sm" />
-          </div>
-          <button onclick="const n=document.getElementById('ml-name').value.trim();if(n){state.nutrition.meals.push({id:'m'+Date.now(),name:n,kcal:+document.getElementById('ml-kcal').value||0,p:+document.getElementById('ml-p').value||0,f:+document.getElementById('ml-f').value||0,c:+document.getElementById('ml-c').value||0});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Добавить</button>
-        </div>`);
+      openModal(`<h3 class="text-lg font-bold mb-3">Добавить приём пищи</h3><div class="space-y-2.5"><input id="ml-name" placeholder="Название блюда" class="glass-input w-full px-3 py-2 text-sm" /><div class="grid grid-cols-2 gap-2"><input id="ml-kcal" type="number" placeholder="Ккал" class="glass-input px-3 py-2 text-sm" /><input id="ml-p" type="number" placeholder="Белки (г)" class="glass-input px-3 py-2 text-sm" /><input id="ml-f" type="number" placeholder="Жиры (г)" class="glass-input px-3 py-2 text-sm" /><input id="ml-c" type="number" placeholder="Углеводы (г)" class="glass-input px-3 py-2 text-sm" /></div><button onclick="const n=document.getElementById('ml-name').value.trim();if(n){state.nutrition.meals.push({id:'m'+Date.now(),name:n,kcal:+document.getElementById('ml-kcal').value||0,p:+document.getElementById('ml-p').value||0,f:+document.getElementById('ml-f').value||0,c:+document.getElementById('ml-c').value||0});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Добавить</button></div>`);
     }
     function deleteMeal(id) { state.nutrition.meals = state.nutrition.meals.filter(m => m.id !== id); saveState(); renderToday(); }
-
     function openAddTxModal() {
-      openModal(`
-        <h3 class="text-lg font-bold mb-3">Новая операция</h3>
-        <div class="space-y-2.5">
-          <select id="tx-type" class="glass-input w-full px-3 py-2 text-sm bg-slate-900"><option value="expense">Расход</option><option value="income">Доход</option></select>
-          <input id="tx-amt" type="number" placeholder="Сумма (${state.currency})" class="glass-input w-full px-3 py-2 text-sm" />
-          <input id="tx-cat" placeholder="Категория (Еда, Транспорт...)" class="glass-input w-full px-3 py-2 text-sm" />
-          <input id="tx-note" placeholder="Комментарий" class="glass-input w-full px-3 py-2 text-sm" />
-          <button onclick="const a=+document.getElementById('tx-amt').value;if(a>0){state.finance.tx.unshift({id:'f'+Date.now(),type:document.getElementById('tx-type').value,amount:a,category:document.getElementById('tx-cat').value||'Другое',note:document.getElementById('tx-note').value});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Сохранить</button>
-        </div>`);
+      openModal(`<h3 class="text-lg font-bold mb-3">Новая операция</h3><div class="space-y-2.5"><select id="tx-type" class="glass-input w-full px-3 py-2 text-sm bg-slate-900"><option value="expense">Расход</option><option value="income">Доход</option></select><input id="tx-amt" type="number" placeholder="Сумма (${state.currency})" class="glass-input w-full px-3 py-2 text-sm" /><input id="tx-cat" placeholder="Категория (Еда, Транспорт...)" class="glass-input w-full px-3 py-2 text-sm" /><input id="tx-note" placeholder="Комментарий" class="glass-input w-full px-3 py-2 text-sm" /><button onclick="const a=+document.getElementById('tx-amt').value;if(a>0){state.finance.tx.unshift({id:'f'+Date.now(),type:document.getElementById('tx-type').value,amount:a,category:document.getElementById('tx-cat').value||'Другое',note:document.getElementById('tx-note').value});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Сохранить</button></div>`);
     }
     function deleteTx(id) { state.finance.tx = state.finance.tx.filter(t => t.id !== id); saveState(); renderToday(); }
-
     function openAddEventModal() {
-      openModal(`
-        <h3 class="text-lg font-bold mb-3">Добавить в расписание</h3>
-        <div class="space-y-2.5">
-          <input id="ev-time" type="time" value="14:00" class="glass-input w-full px-3 py-2 text-sm" />
-          <input id="ev-title" placeholder="Событие" class="glass-input w-full px-3 py-2 text-sm" />
-          <button onclick="const t=document.getElementById('ev-title').value.trim();if(t){state.schedule.push({id:'s'+Date.now(),time:document.getElementById('ev-time').value,title:t,color:'#a78bfa'});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Добавить</button>
-        </div>`);
+      openModal(`<h3 class="text-lg font-bold mb-3">Добавить в расписание</h3><div class="space-y-2.5"><input id="ev-time" type="time" value="14:00" class="glass-input w-full px-3 py-2 text-sm" /><input id="ev-title" placeholder="Событие" class="glass-input w-full px-3 py-2 text-sm" /><button onclick="const t=document.getElementById('ev-title').value.trim();if(t){state.schedule.push({id:'s'+Date.now(),time:document.getElementById('ev-time').value,title:t,color:'#a78bfa'});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Добавить</button></div>`);
     }
     function deleteEvent(id) { state.schedule = state.schedule.filter(s => s.id !== id); saveState(); renderToday(); }
-
     function openAddDeadlineModal() {
-      openModal(`
-        <h3 class="text-lg font-bold mb-3">Новый дедлайн</h3>
-        <div class="space-y-2.5">
-          <input id="dl-title" placeholder="Название события" class="glass-input w-full px-3 py-2 text-sm" />
-          <input id="dl-date" type="date" value="2027-03-01" class="glass-input w-full px-3 py-2 text-sm" />
-          <button onclick="const t=document.getElementById('dl-title').value.trim();if(t){state.deadlines.push({id:'d'+Date.now(),title:t,date:document.getElementById('dl-date').value});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Добавить</button>
-        </div>`);
+      openModal(`<h3 class="text-lg font-bold mb-3">Новый дедлайн</h3><div class="space-y-2.5"><input id="dl-title" placeholder="Название события" class="glass-input w-full px-3 py-2 text-sm" /><input id="dl-date" type="date" value="2027-03-01" class="glass-input w-full px-3 py-2 text-sm" /><button onclick="const t=document.getElementById('dl-title').value.trim();if(t){state.deadlines.push({id:'d'+Date.now(),title:t,date:document.getElementById('dl-date').value});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Добавить</button></div>`);
     }
     function deleteDeadline(id) { state.deadlines = state.deadlines.filter(d => d.id !== id); saveState(); renderToday(); }
-
     function openAddCleanModal() {
-      openModal(`
-        <h3 class="text-lg font-bold mb-3">Новый счётчик чистых дней</h3>
-        <input id="cl-title" placeholder="Например: Без соцсетей" class="glass-input w-full px-3 py-2 text-sm mb-3" />
-        <button onclick="const t=document.getElementById('cl-title').value.trim();if(t){state.clean.push({id:'c'+Date.now(),title:t,startDate:new Date().toISOString().slice(0,10)});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Начать</button>`);
+      openModal(`<h3 class="text-lg font-bold mb-3">Новый счётчик чистых дней</h3><input id="cl-title" placeholder="Например: Без соцсетей" class="glass-input w-full px-3 py-2 text-sm mb-3" /><button onclick="const t=document.getElementById('cl-title').value.trim();if(t){state.clean.push({id:'c'+Date.now(),title:t,startDate:getTodayKey()});saveState();closeModal();renderToday();}" class="btn-accent w-full py-2 text-sm">Начать</button>`);
     }
-    function resetClean(id) {
-      const c = state.clean.find(x => x.id === id);
-      if (c) c.startDate = new Date().toISOString().slice(0, 10);
-      saveState(); renderToday(); showToast('Счётчик сброшен');
-    }
+    function resetClean(id) { const c = state.clean.find(x => x.id === id); if (c) c.startDate = getTodayKey(); saveState(); renderToday(); showToast('Счётчик сброшен'); }
 
-    /* Journal, Ideas, Goals */
     function saveJournalEntry(e) {
       e.preventDefault();
       const fd = new FormData(e.target);
-      state.journal.unshift({
-        id: 'j'+Date.now(), date: fd.get('date'), mood: fd.get('mood'),
-        intention: fd.get('intention'), review: fd.get('review'),
-        gratitude: fd.get('gratitude'), lesson: fd.get('lesson')
-      });
+      state.journal.unshift({ id: 'j'+Date.now(), date: fd.get('date'), mood: fd.get('mood'), intention: fd.get('intention'), review: fd.get('review'), gratitude: fd.get('gratitude'), lesson: fd.get('lesson') });
       saveState(); renderJournal(); showToast('Запись сохранена');
     }
     function deleteJournal(id) { state.journal = state.journal.filter(j => j.id !== id); saveState(); renderJournal(); }
-
     function openAddIdeaModal() {
-      openModal(`
-        <h3 class="text-lg font-bold mb-3">Новая идея</h3>
-        <div class="space-y-2.5">
-          <input id="id-title" placeholder="Заголовок" class="glass-input w-full px-3 py-2 text-sm" />
-          <textarea id="id-text" placeholder="Описание..." class="glass-input w-full px-3 py-2 text-sm h-24"></textarea>
-          <select id="id-tag" class="glass-input w-full px-3 py-2 text-sm bg-slate-900"><option>#проект</option><option>#контент</option><option>#учёба</option><option>#быт</option><option>#покупки</option></select>
-          <button onclick="const t=document.getElementById('id-title').value.trim();if(t){state.ideas.unshift({id:'i'+Date.now(),title:t,text:document.getElementById('id-text').value,tag:document.getElementById('id-tag').value,color:'#a78bfa',pinned:false});saveState();closeModal();renderIdeas();}" class="btn-accent w-full py-2 text-sm">Сохранить</button>
-        </div>`);
+      openModal(`<h3 class="text-lg font-bold mb-3">Новая идея</h3><div class="space-y-2.5"><input id="id-title" placeholder="Заголовок" class="glass-input w-full px-3 py-2 text-sm" /><textarea id="id-text" placeholder="Описание..." class="glass-input w-full px-3 py-2 text-sm h-24"></textarea><select id="id-tag" class="glass-input w-full px-3 py-2 text-sm bg-slate-900"><option>#проект</option><option>#контент</option><option>#учёба</option><option>#быт</option><option>#покупки</option></select><button onclick="const t=document.getElementById('id-title').value.trim();if(t){state.ideas.unshift({id:'i'+Date.now(),title:t,text:document.getElementById('id-text').value,tag:document.getElementById('id-tag').value,color:'#a78bfa',pinned:false});saveState();closeModal();renderIdeas();}" class="btn-accent w-full py-2 text-sm">Сохранить</button></div>`);
     }
     function togglePinIdea(id) { const i = state.ideas.find(x => x.id === id); if (i) i.pinned = !i.pinned; saveState(); renderIdeas(); }
     function deleteIdea(id) { state.ideas = state.ideas.filter(x => x.id !== id); saveState(); renderIdeas(); }
-
     function openAddGoalModal() {
-      openModal(`
-        <h3 class="text-lg font-bold mb-3">Новая цель 2027</h3>
-        <div class="space-y-2.5">
-          <input id="gl-title" placeholder="Название цели" class="glass-input w-full px-3 py-2 text-sm" />
-          <input id="gl-cat" placeholder="Категория (Здоровье, Карьера...)" class="glass-input w-full px-3 py-2 text-sm" />
-          <input id="gl-date" type="date" value="2027-12-31" class="glass-input w-full px-3 py-2 text-sm" />
-          <button onclick="const t=document.getElementById('gl-title').value.trim();if(t){state.goals.unshift({id:'g'+Date.now(),title:t,category:document.getElementById('gl-cat').value||'Развитие',deadline:document.getElementById('gl-date').value,steps:[{id:'gs'+Date.now(),text:'Первый шаг',done:false}]});saveState();closeModal();renderGoals();}" class="btn-accent w-full py-2 text-sm">Создать</button>
-        </div>`);
+      openModal(`<h3 class="text-lg font-bold mb-3">Новая цель 2027</h3><div class="space-y-2.5"><input id="gl-title" placeholder="Название цели" class="glass-input w-full px-3 py-2 text-sm" /><input id="gl-cat" placeholder="Категория (Здоровье, Карьера...)" class="glass-input w-full px-3 py-2 text-sm" /><input id="gl-date" type="date" value="2027-12-31" class="glass-input w-full px-3 py-2 text-sm" /><button onclick="const t=document.getElementById('gl-title').value.trim();if(t){state.goals.unshift({id:'g'+Date.now(),title:t,category:document.getElementById('gl-cat').value||'Развитие',deadline:document.getElementById('gl-date').value,steps:[{id:'gs'+Date.now(),text:'Первый шаг',done:false}]});saveState();closeModal();renderGoals();}" class="btn-accent w-full py-2 text-sm">Создать</button></div>`);
     }
-    function toggleGoalStep(gid, sid) {
-      const g = state.goals.find(x => x.id === gid);
-      const s = g?.steps.find(x => x.id === sid);
-      if (s) s.done = !s.done;
-      saveState(); renderGoals();
-    }
+    function toggleGoalStep(gid, sid) { const g = state.goals.find(x => x.id === gid); const s = g?.steps.find(x => x.id === sid); if (s) s.done = !s.done; saveState(); renderGoals(); }
     function deleteGoal(id) { state.goals = state.goals.filter(g => g.id !== id); saveState(); renderGoals(); }
 
-    /* Local Smart Chat */
     function handleChatSubmit(e) {
       e.preventDefault();
       const inp = document.getElementById('chat-input');
@@ -2214,50 +2112,26 @@ function pushToCloud() {
       state.chat.push({ role: 'user', text: txt });
       let reply = '';
       const lower = txt.toLowerCase();
+      if (lower.startsWith('/вода')) { const n = parseInt(txt.split(' ')[1]) || 1; state.water.current = Math.max(0, state.water.current + n); reply = `Готово! Обновил воду: ${state.water.current}/${state.water.goal} стаканов.`; }
+      else if (lower.startsWith('/шаги')) { const n = parseInt(txt.split(' ')[1]) || 1000; state.steps.current = Math.max(0, state.steps.current + n); reply = `Супер! Шаги теперь: ${state.steps.current.toLocaleString('ru-RU')} / ${state.steps.goal.toLocaleString('ru-RU')}.`; }
+      else if (lower.startsWith('/чтение')) { const n = parseInt(txt.split(' ')[1]) || 10; state.reading.pages = Math.max(0, state.reading.pages + n); reply = `Отметил чтение: ${state.reading.pages} / ${state.reading.goal} стр.`; }
+      else if (lower.startsWith('/задача ')) { const t = txt.slice(8).trim(); state.todos.unshift({ id: 't'+Date.now(), text: t, priority: 'Средний', tag: '#чат', done: false }); reply = `Добавил задачу «${t}» в список на сегодня.`; }
+      else if (lower.startsWith('/расход ')) {
+        const parts = txt.split(' '); const amt = parseFloat(parts[1]) || 0; const cat = parts[2] || 'Другое';
+        if (amt > 0) { state.finance.tx.unshift({ id: 'f'+Date.now(), type: 'expense', amount: amt, category: cat, note: '' }); reply = `Записал расход: -${amt}${state.currency} (${cat}).`; }
+        else reply = 'Укажи сумму, например: /расход 15 еда';
+      } else if (lower.includes('итоги')) reply = `Итоги дня: вода ${state.water.current}/${state.water.goal}, шаги ${state.steps.current}/${state.steps.goal}, чтение ${state.reading.pages}/${state.reading.goal} стр., активных задач: ${state.todos.filter(t=>!t.done).length}. Серия: ${state.streak.current} дн.!`;
+      else if (lower.includes('что закрыть')) { const next = state.todos.find(t => !t.done); reply = next ? `Сейчас лучше всего закрыть задачу «${next.text}» и выпить стакан воды.` : 'Все задачи закрыты! Отличное время для чтения или растяжки.'; }
+      else if (lower.includes('челлендж')) reply = 'Попробуй челлендж «Чтение каждый день» на 21 день или «10 000 шагов» на 14 дней!';
+      else if (lower.includes('совет')) reply = 'Убери экран за 40 минут до сна, выпей воды и запиши 3 благодарности в Топ-3 плашке.';
+      else reply = `Понял! Сейчас у тебя ${calcStars()} XP и ${state.streak.current} дн. серии. Команды: /вода +1, /шаги +1000, /чтение +10, /задача текст, /расход 15 еда.`;
 
-      if (lower.startsWith('/вода')) {
-        const n = parseInt(txt.split(' ')[1]) || 1;
-        state.water.current = Math.max(0, state.water.current + n);
-        reply = `Готово! Обновил воду: ${state.water.current}/${state.water.goal} стаканов.`;
-      } else if (lower.startsWith('/шаги')) {
-        const n = parseInt(txt.split(' ')[1]) || 1000;
-        state.steps.current = Math.max(0, state.steps.current + n);
-        reply = `Супер! Шаги теперь: ${state.steps.current.toLocaleString('ru-RU')} / ${state.steps.goal.toLocaleString('ru-RU')}.`;
-      } else if (lower.startsWith('/чтение')) {
-        const n = parseInt(txt.split(' ')[1]) || 10;
-        state.reading.pages = Math.max(0, state.reading.pages + n);
-        reply = `Отметил чтение: ${state.reading.pages} / ${state.reading.goal} стр.`;
-      } else if (lower.startsWith('/задача ')) {
-        const t = txt.slice(8).trim();
-        state.todos.unshift({ id: 't'+Date.now(), text: t, priority: 'Средний', tag: '#чат', done: false });
-        reply = `Добавил задачу «${t}» в список на сегодня.`;
-      } else if (lower.startsWith('/расход ')) {
-        const parts = txt.split(' ');
-        const amt = parseFloat(parts[1]) || 0;
-        const cat = parts[2] || 'Другое';
-        if (amt > 0) {
-          state.finance.tx.unshift({ id: 'f'+Date.now(), type: 'expense', amount: amt, category: cat, note: '' });
-          reply = `Записал расход: -${amt}${state.currency} (${cat}).`;
-        } else reply = 'Укажи сумму, например: /расход 15 еда';
-      } else if (lower.includes('итоги')) {
-        reply = `Итоги дня: вода ${state.water.current}/${state.water.goal}, шаги ${state.steps.current}/${state.steps.goal}, чтение ${state.reading.pages}/${state.reading.goal} стр., активных задач: ${state.todos.filter(t=>!t.done).length}. Серия: ${state.streak.current} дн.!`;
-      } else if (lower.includes('что закрыть')) {
-        const next = state.todos.find(t => !t.done);
-        reply = next ? `Сейчас лучше всего закрыть задачу «${next.text}» и выпить стакан воды.` : 'Все задачи закрыты! Отличное время для чтения или растяжки.';
-      } else if (lower.includes('челлендж')) {
-        reply = 'Попробуй челлендж «Чтение каждый день» на 21 день или «10 000 шагов» на 14 дней — их можно запустить прямо в плашке Челленджи!';
-      } else if (lower.includes('совет')) {
-        reply = 'Убери экран за 40 минут до сна, выпей воды и запиши 3 благодарности в Топ-3 плашке. Это отлично восстанавливает энергию.';
-      } else {
-        reply = `Я тебя понял! Сейчас у тебя ${calcStars()} XP и ${state.streak.current} дн. серии. Можешь использовать команды: /вода +1, /шаги +1000, /чтение +10, /задача название, /расход 15 еда.`;
-      }
       state.chat.push({ role: 'bot', text: reply });
       saveState();
       if (state.activeTab === 'chat') renderChat();
       else showToast(reply);
     }
 
-    /* Widget Manager Modal */
     function openWidgetsManager() {
       openModal(`
         <div class="flex items-center justify-between mb-3">
@@ -2290,26 +2164,15 @@ function pushToCloud() {
       saveState(); openWidgetsManager(); renderToday();
     }
 
-    /* Drag & Drop on Bento Grid */
     let draggedId = null;
     function attachDragAndDrop() {
       document.querySelectorAll('.bento-card').forEach(card => {
-        card.addEventListener('dragstart', e => {
-          draggedId = card.dataset.wid;
-          card.classList.add('dragging');
-        });
-        card.addEventListener('dragend', () => {
-          card.classList.remove('dragging');
-          document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
-        });
-        card.addEventListener('dragover', e => {
-          e.preventDefault();
-          card.classList.add('drag-over');
-        });
+        card.addEventListener('dragstart', () => { draggedId = card.dataset.wid; card.classList.add('dragging'); });
+        card.addEventListener('dragend', () => { card.classList.remove('dragging'); document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over')); });
+        card.addEventListener('dragover', e => { e.preventDefault(); card.classList.add('drag-over'); });
         card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
         card.addEventListener('drop', e => {
-          e.preventDefault();
-          card.classList.remove('drag-over');
+          e.preventDefault(); card.classList.remove('drag-over');
           const targetId = card.dataset.wid;
           if (!draggedId || draggedId === targetId) return;
           const from = state.widgetOrder.indexOf(draggedId);
@@ -2322,12 +2185,11 @@ function pushToCloud() {
       });
     }
 
-    /* Backup Export / Import / Reset */
     function exportBackup() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `plandy-2027-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.download = `plandy-2027-backup-${getTodayKey()}.json`;
       a.click();
       showToast('Бэкап экспортирован');
     }
@@ -2338,17 +2200,17 @@ function pushToCloud() {
       reader.onload = () => {
         try {
           state = { ...defaultState(), ...JSON.parse(reader.result) };
-          saveState(); applyTheme(state.theme); applyNumFont(state.numFont); renderApp(); showToast('Данные импортированы');
+          saveState(); applyTheme(state.theme, true); applyNumFont(state.numFont, true); renderApp(); showToast('Данные импортированы');
         } catch (err) { showToast('Ошибка чтения JSON'); }
       };
       reader.readAsText(file);
     }
     function resetAllData() {
+      if (!confirm('Точно сбросить все данные к начальным?')) return;
       state = defaultState();
-      saveState(); applyTheme(state.theme); applyNumFont(state.numFont); renderApp(); showToast('Данные сброшены к начальным');
+      saveState(); applyTheme(state.theme, true); applyNumFont(state.numFont, true); renderApp(); showToast('Данные сброшены');
     }
 
-    /* Quick Command Modal (Ctrl+K) */
     function openCommandModal() {
       openModal(`
         <h3 class="text-base font-bold mb-2">Быстрая команда</h3>
@@ -2359,15 +2221,8 @@ function pushToCloud() {
         </form>`);
     }
 
-    /* =========================================================================
-       INIT
-       ========================================================================= */
-    document.querySelectorAll('[data-set-theme]').forEach(btn => {
-      btn.onclick = () => applyTheme(btn.dataset.setTheme);
-    });
-    document.getElementById('snow-toggle-btn').onclick = () => {
-      state.snow = !state.snow; saveState(); showToast(state.snow ? 'Снег включён ❄️' : 'Снег выключен');
-    };
+    document.querySelectorAll('[data-set-theme]').forEach(btn => { btn.onclick = () => applyTheme(btn.dataset.setTheme); });
+    document.getElementById('snow-toggle-btn').onclick = () => { state.snow = !state.snow; saveState(); showToast(state.snow ? 'Снег включён ❄️' : 'Снег выключен'); };
     document.getElementById('open-numfont-btn').onclick = openNumFontModal;
     document.getElementById('open-widgets-modal-btn').onclick = openWidgetsManager;
     document.getElementById('open-cmd-btn').onclick = openCommandModal;
@@ -2383,15 +2238,12 @@ function pushToCloud() {
     });
 
     window.addEventListener('keydown', e => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        openCommandModal();
-      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommandModal(); }
     });
 
     window.addEventListener('load', () => {
-      applyTheme(state.theme);
-      applyNumFont(state.numFont);
+      applyTheme(state.theme, true);
+      applyNumFont(state.numFont, true);
       updateClockAndCountdown();
       setInterval(updateClockAndCountdown, 30000);
       initSnow();
